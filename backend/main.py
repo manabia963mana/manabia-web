@@ -1,9 +1,11 @@
 import re
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 from data import buscar_lugares, buscar_eventos, obtener_cantones, obtener_comunidad, interpretar_consulta, normalizar, corregir_typos, construir_whatsapp_link, construir_maps_link, MESES_ES
+import conocimiento
+import claude_mana
 
 app = FastAPI(title="Mana API", description="Backend del portal turistico Manabia")
 
@@ -694,8 +696,27 @@ def es_continuacion(texto_norm: str) -> bool:
     return bool(palabras & PALABRAS_CONTINUACION)
 
 
+
+MENSAJE_SIN_INFO = "Perdón, no encuentro información al respecto. Solo te puedo ayudar con turismo en el **Norte de Manabí** (Pedernales, Jama, San Vicente, Sucre y Chone), y lo que sé viene únicamente de la base de datos compartida, que reúne fuentes verificadas — puedes verla completa en el **Centro de Datos**, al final de la página. Sí puedo ayudarte con hospedaje, restaurantes, playas, naturaleza, rutas, transporte y más de esa zona."
+MENSAJE_FUERA_DE_ZONA = MENSAJE_SIN_INFO
+
+def respuesta_sin_info(canton: str = "", fuera_de_zona: bool = False) -> dict:
+    """Mensaje fijo cuando Mana no tiene información (o la pregunta no es del Norte de Manabí),
+    con una sugerencia de evento próximo cuando hay alguno."""
+    base = MENSAJE_FUERA_DE_ZONA if fuera_de_zona else MENSAJE_SIN_INFO
+    resultados_eventos = buscar_eventos(canton=canton)
+    if resultados_eventos:
+        respuesta_ev, lista_eventos = armar_respuesta_eventos(resultados_eventos)
+        if lista_eventos:
+            return {
+                "respuesta": f"{base} Mientras tanto, te puedo recomendar algún evento próximo:\n\n{respuesta_ev.split(':',1)[1].strip()}",
+                "contexto": {},
+                "eventos": lista_eventos
+            }
+    return {"respuesta": f"{base} ¿Qué necesitas? 🌊", "contexto": {}}
+
 @app.post("/mana/chat")
-def chat_mana(request: PreguntaRequest):
+def chat_mana(request: PreguntaRequest, http_request: Request = None):
     # Envolvente: maneja mensajes de "repíteme eso" / "no entendí" ANTES de
     # tocar la lógica normal de búsqueda, y guarda cada respuesta que Mana da
     # en el contexto (como "ultima_respuesta") para poder repetirla si lo piden.
@@ -726,12 +747,128 @@ def chat_mana(request: PreguntaRequest):
             "contexto": request.contexto or {}
         }
 
-    resultado = _chat_mana_interno(request)
+    ip = _ip_cliente(http_request)
+    historial_previo = (request.contexto or {}).get("historial", []) if request.contexto else []
+
+    resultado = _responder_con_guia(request, ip, historial_previo)
+    if resultado is None:
+        resultado = _chat_mana_interno(request)
+        resultado = _refinar_con_claude(request, resultado, ip, historial_previo)
+    resultado.pop("_resultados", None)
+    resultado.pop("_filtros", None)
+
     if resultado.get("respuesta"):
         if resultado.get("contexto") is None:
             resultado["contexto"] = {}
         resultado["contexto"]["ultima_respuesta"] = resultado["respuesta"]
+        # Memoria corta de la conversación (solo texto plano, últimos 3 turnos), para que
+        # Claude entienda seguimientos como "¿y para niños?".
+        plano = re.sub(r"<[^>]+>", "", resultado["respuesta"])[:400]
+        resultado["contexto"]["historial"] = (list(historial_previo) + [{"u": request.texto[:300], "m": plano}])[-3:]
     return resultado
+
+
+def _ip_cliente(http_request) -> str:
+    try:
+        xff = http_request.headers.get("x-forwarded-for", "")
+        if xff:
+            return xff.split(",")[0].strip()
+        return http_request.client.host if http_request.client else "0"
+    except Exception:
+        return "0"
+
+
+# Claves de respuestas fijas viejas que ahora se responden con las guías verificadas
+# (rutas/itinerarios y transporte). Si la guía no logra puntaje, se usan estos bloques.
+CLAVES_GUIA = {
+    "como_llegar": ["t1", "t2"], "como_llegar_general": ["t1", "t2"],
+    "rutas": ["r1", "r2"], "dias_recomendados": ["r1", "r2"],
+    "ruta_pareja": ["r8", "r12"], "ruta_familia": ["r9", "r13"], "ruta_un_dia": ["r8", "r9", "r10"],
+}
+UMBRAL_GUIA = 5.0
+
+def _responder_con_guia(request: PreguntaRequest, ip: str, historial: list):
+    """Preguntas de rutas/itinerarios y de transporte: se responden con las guías curadas
+    (texto verificado). Si hay Claude, solo personaliza una introducción y elige bloques."""
+    texto = corregir_typos(request.texto.strip())
+    if not texto:
+        return None
+    texto_norm = normalizar(texto)
+    contexto_previo = request.contexto or {}
+    # Seguimientos de preguntas anteriores ("sí", "más") se manejan en el flujo normal
+    if contexto_previo.get("categoria_seguimiento") or es_continuacion(texto_norm):
+        return None
+    resp_fija, clave = verificar_saludo(texto_norm)
+    if resp_fija and clave not in CLAVES_GUIA:
+        return None
+
+    elegidos = []
+    general = conocimiento.es_pregunta_general_de_rutas(texto)
+    grupo = conocimiento.grupo_de_viaje(texto)
+    if grupo:
+        nombres = {"pareja": "parejas", "familia": "familias", "mayores": "adultos mayores"}
+        return {"respuesta": conocimiento.CHUNKS_POR_ID["r2"]["texto"] + f"\n\nPara {nombres[grupo]} tengo rutas de **1 día, 2 días, 3 días** y de **una semana**. ¿Cuántos días tienes? 🗺️", "contexto": {}}
+    if general:
+        elegidos = conocimiento.chunks_presentacion_rutas()
+    elif conocimiento.intencion_guia(texto) or clave in CLAVES_GUIA:
+        candidatos = conocimiento.buscar_guia(texto, k=3)
+        categoria_db, _ = interpretar_consulta(texto)
+        pide_db = bool(categoria_db) and categoria_db != "GENERAL" and not conocimiento.pide_transporte_o_precio(texto)
+        if candidatos:
+            mejor = candidatos[0][0]
+            if mejor >= (8.0 if pide_db else UMBRAL_GUIA):
+                elegidos = [c for _, c in candidatos]
+        if not elegidos and clave in CLAVES_GUIA:
+            elegidos = [conocimiento.CHUNKS_POR_ID[i] for i in CLAVES_GUIA[clave]]
+    if not elegidos:
+        return None
+
+    lead = ""
+    a_mostrar = elegidos[:1] if not general and clave not in CLAVES_GUIA else elegidos[:3]
+    if general or (clave in CLAVES_GUIA and not conocimiento.buscar_guia(texto, 1)):
+        a_mostrar = elegidos
+    if claude_mana.claude_activo() and not general:
+        d = claude_mana.consultar(texto, historial, [], elegidos[:3], ip)
+        if d:
+            if d["estado"] == "fuera_de_zona":
+                return respuesta_sin_info("", fuera_de_zona=True)
+            if d["estado"] == "sin_info":
+                return respuesta_sin_info("")
+            if d["guias"]:
+                a_mostrar = [conocimiento.CHUNKS_POR_ID[g] for g in d["guias"]]
+            lead = d["texto"]
+    cuerpo = "\n\n".join(conocimiento.texto_filtrado(c, texto) for c in a_mostrar)
+    respuesta = (lead + "\n\n" if lead else "") + cuerpo
+    if any(c["fuente"] == "transporte" for c in a_mostrar):
+        respuesta += "\n\n_Valores referenciales de noviembre de 2026; confírmalos antes de viajar._"
+    return {"respuesta": respuesta, "contexto": {}}
+
+
+def _refinar_con_claude(request: PreguntaRequest, resultado: dict, ip: str, historial: list) -> dict:
+    """Si hay Claude, elige y ordena los lugares REALES encontrados en la base según lo que
+    pidió la persona y redacta una introducción corta. Los datos de cada lugar
+    (teléfono, horario, enlaces) siguen saliendo de la base, sin pasar por Claude."""
+    resultados = resultado.get("_resultados")
+    if not resultados or not claude_mana.claude_activo():
+        return resultado
+    canton_u, categoria_u, consulta_u = resultado.get("_filtros", ("", "", ""))
+    d = claude_mana.consultar(request.texto.strip(), historial, resultados[:12], [], ip)
+    if not d:
+        return resultado
+    if d["estado"] == "fuera_de_zona" and not (canton_u or categoria_u):
+        return respuesta_sin_info("", fuera_de_zona=True)   # solo si el acierto fue por texto libre
+    if d["estado"] != "ok" or not d["lugares"]:
+        return resultado          # la búsqueda en la base ya es verificada: se deja tal cual
+    elegidos = [resultados[i] for i in d["lugares"]]
+    intro = (d["texto"] + "\n\n") if d["texto"] else ""
+    respuesta, ctx, mostrados = armar_respuesta(
+        elegidos, canton_u, categoria_u, offset=0, consulta=consulta_u,
+        intro_custom=intro,
+        pie_custom="\n\n_¿Quieres que te muestre otras opciones?_" if len(resultados) > len(elegidos) else "\n\n¿Te ayudo con algo más?",
+    )
+    # "sí"/"más" mostrará la lista completa desde el inicio de la búsqueda original
+    ctx["mostrados"], ctx["total"] = 0, len(resultados)
+    return {"respuesta": respuesta, "contexto": ctx, "lugares": mostrados}
 
 def _chat_mana_interno(request: PreguntaRequest):
     texto = request.texto.strip()
@@ -862,7 +999,7 @@ def _chat_mana_interno(request: PreguntaRequest):
         if resultados:
             consulta_usada = "surf"
             respuesta, nuevo_contexto, lugares_mostrados = armar_respuesta(resultados, "", "", offset=0, consulta=consulta_usada)
-            return {"respuesta": respuesta, "contexto": nuevo_contexto, "lugares": lugares_mostrados}
+            return {"respuesta": respuesta, "contexto": nuevo_contexto, "lugares": lugares_mostrados, "_resultados": resultados, "_filtros": ("", "", consulta_usada)}
 
     # 3. Búsqueda por nombre específico — limpia palabras vacías.
     # Normalmente se intenta primero, aunque se haya detectado una categoría o
@@ -923,26 +1060,13 @@ def _chat_mana_interno(request: PreguntaRequest):
     # hay eventos próximos se agregan como sugerencia dentro del mismo mensaje
     # (antes eran 2 caminos separados que se excluían entre sí).
     if not resultados:
-        base = "Perdón, no encuentro información al respecto. Lo que sé se basa únicamente en los 5 cantones del Norte de Manabí (Pedernales, Jama, San Vicente, Sucre y Chone) que están en la base de datos — puedes verla completa en el **Centro de Datos**, al final de la página. Sí puedo ayudarte con hospedaje, restaurantes, playas, naturaleza y más de esa zona."
-        resultados_eventos = buscar_eventos(canton=canton)
-        if resultados_eventos:
-            respuesta_ev, lista_eventos = armar_respuesta_eventos(resultados_eventos)
-            if lista_eventos:
-                return {
-                    "respuesta": f"{base} Mientras tanto, te puedo recomendar algún evento próximo:\n\n{respuesta_ev.split(':',1)[1].strip()}",
-                    "contexto": {},
-                    "eventos": lista_eventos
-                }
-        return {
-            "respuesta": f"{base} ¿Qué necesitas? 🌊",
-            "contexto": {}
-        }
+        return respuesta_sin_info(canton)
 
     respuesta, nuevo_contexto, lugares_mostrados = armar_respuesta(resultados, canton_usado, categoria_usado, offset=0, consulta=consulta_usada)
-    return {"respuesta": respuesta, "contexto": nuevo_contexto, "lugares": lugares_mostrados}
+    return {"respuesta": respuesta, "contexto": nuevo_contexto, "lugares": lugares_mostrados, "_resultados": resultados, "_filtros": (canton_usado, categoria_usado, consulta_usada)}
 
 
-def armar_respuesta(resultados: list, canton: str, categoria: str, offset: int = 0, consulta: str = "") -> tuple:
+def armar_respuesta(resultados: list, canton: str, categoria: str, offset: int = 0, consulta: str = "", intro_custom=None, pie_custom=None) -> tuple:
     total = len(resultados)
     tramo = resultados[offset:offset + 5]
 
@@ -980,6 +1104,8 @@ def armar_respuesta(resultados: list, canton: str, categoria: str, offset: int =
     else:
         intro = "Aquí tienes más opciones:\n\n"
 
+    if intro_custom is not None:
+        intro = intro_custom
     items = []
     lugares_mostrados = []
     for indice, lugar in enumerate(tramo):
@@ -1006,7 +1132,7 @@ def armar_respuesta(resultados: list, canton: str, categoria: str, offset: int =
         if horario:
             linea += f"\n   🕐 {horario}"
         if precio:
-            linea += f"\n   $ {precio}"
+            linea += f"\n   💰 {precio}"
         if telefono:
             linea += f"\n   📞 {telefono}"
         wa_link = construir_whatsapp_link(whatsapp)
@@ -1025,6 +1151,9 @@ def armar_respuesta(resultados: list, canton: str, categoria: str, offset: int =
         pie = f"\n\n_...y {total - mostrados} más. ¿Quieres que te muestre más opciones?_"
     else:
         pie = "\n\n¿Te ayudo con algo más?"
+
+    if pie_custom is not None:
+        pie = pie_custom
 
     nuevo_contexto = {
         "canton": canton,
