@@ -20,6 +20,7 @@ MAX_TOKENS_SALIDA = 500
 _lock = threading.Lock()
 _por_ip = {}        # ip -> [timestamps]
 _global = {"dia": "", "n": 0}
+ultimo_error = {"msg": ""}
 
 def claude_activo() -> bool:
     return bool(os.environ.get("ANTHROPIC_API_KEY")) and os.environ.get("MANA_USAR_CLAUDE", "1") != "0"
@@ -110,11 +111,13 @@ def consultar(pregunta, historial, lugares, guias, ip="0"):
             timeout=TIMEOUT_S,
         )
         if r.status_code != 200:
-            print(f"[Claude] HTTP {r.status_code}: {r.text[:200]}")
+            ultimo_error["msg"] = f"HTTP {r.status_code}: {r.text[:200]}"
+            print(f"[Claude] {ultimo_error['msg']}")
             return None
         txt = "".join(b.get("text", "") for b in r.json().get("content", []) if b.get("type") == "text")
         d = _extraer_json(txt)
     except Exception as e:
+        ultimo_error["msg"] = f"error: {e}"
         print(f"[Claude] error: {e}")
         return None
     if not isinstance(d, dict) or d.get("estado") not in ("ok", "sin_info", "fuera_de_zona"):
@@ -126,3 +129,19 @@ def consultar(pregunta, historial, lugares, guias, ip="0"):
     ids_validos = {c["id"] for c in (guias or [])}
     gs = [g for g in (d.get("guias") or []) if isinstance(g, str) and g in ids_validos][:2]
     return {"estado": d["estado"], "texto": str(d.get("texto") or "").strip()[:700], "lugares": idx[:5], "guias": gs}
+
+
+def diagnostico(probar=False):
+    """Estado sin revelar la clave. Con probar=True hace una llamada mínima para ver si funciona."""
+    clave = os.environ.get("ANTHROPIC_API_KEY", "")
+    info = {"clave_configurada": bool(clave), "clave_inicia_con": clave[:7] + "…" if clave else "",
+            "apagado_por_variable": os.environ.get("MANA_USAR_CLAUDE", "1") == "0",
+            "modelo": MODELO, "consultas_hoy": _global["n"], "ultimo_error": ultimo_error["msg"]}
+    if probar and clave:
+        try:
+            r = requests.post(API_URL, headers={"x-api-key": clave, "anthropic-version": "2023-06-01", "content-type": "application/json"},
+                              json={"model": MODELO, "max_tokens": 10, "messages": [{"role": "user", "content": "Responde: ok"}]}, timeout=20)
+            info["prueba"] = "FUNCIONA" if r.status_code == 200 else f"FALLA HTTP {r.status_code}: {r.text[:300]}"
+        except Exception as e:
+            info["prueba"] = f"FALLA: {e}"
+    return info
