@@ -1,0 +1,1172 @@
+{
+ "rutas": {
+  "titulo": "Itinerarios turísticos y de aventura por el Norte de Manabí",
+  "subtitulo": "Pedernales, Jama, San Vicente, Sucre y Chone",
+  "bloques": [
+   {
+    "t": "h",
+    "x": "Antes de empezar"
+   },
+   {
+    "t": "q",
+    "x": "Hola, Mana. Quiero conocer el Norte de Manabí, pero no sé por dónde empezar."
+   },
+   {
+    "t": "a",
+    "x": "¡Bienvenido! Soy Mana, tu guía por el Norte de Manabí. Aquí tienes cinco cantones entre el mar, el manglar y el bosque: Pedernales, Jama, San Vicente, Sucre y Chone. Para armarte el recorrido ideal solo necesito saber dos cosas: con quién viajas y cuántos días tienes. Tengo rutas de 1, 2 y 3 días, y una de una semana completa, pensadas para parejas, familias y adultos mayores."
+   },
+   {
+    "t": "q",
+    "x": "¿Qué tipo de viaje me recomiendas según con quién voy?"
+   },
+   {
+    "t": "a",
+    "x": "Cada grupo disfruta la costa a su ritmo. Así lo pienso yo:"
+   },
+   {
+    "t": "tab",
+    "head": [
+     "Viajas como…",
+     "Lo que más vas a disfrutar",
+     "Ritmo",
+     "Esfuerzo"
+    ],
+    "rows": [
+     [
+      "Pareja",
+      "Atardeceres, aventura moderada, buena comida y hospedajes con encanto",
+      "Flexible, tardes libres",
+      "Medio a alto"
+     ],
+     [
+      "Familia",
+      "Playas seguras, animales que se ven de cerca, actividades cortas y variadas",
+      "Mañanas activas, tardes suaves",
+      "Bajo a medio"
+     ],
+     [
+      "Adultos mayores",
+      "Paisaje, cultura, gastronomía y traslados cortos",
+      "Pausado, dos actividades al día",
+      "Bajo"
+     ]
+    ]
+   },
+   {
+    "t": "q",
+    "x": "Vengo del extranjero. ¿Hay algo que deba saber?"
+   },
+   {
+    "t": "a",
+    "x": "¡Qué gusto que nos visites en Ecuador y en Manabí! Te recomiendo quedarte al menos tres días: así podrás sumar el bosque nublado costero y la cultura ancestral Jama-Coaque a la playa. Lo más cómodo es viajar con conductor-guía o transfer desde Quito o desde el aeropuerto de Manta. Lleva efectivo en dólares, porque fuera de Pedernales, Bahía de Caráquez y Chone hay pocos cajeros. Y si no hablas español, pide guías que hablen inglés en Isla Corazón y en la Reserva Jama-Coaque."
+   },
+   {
+    "t": "q",
+    "x": "Soy ecuatoriano y voy en carro un fin de semana o feriado. ¿Qué me conviene?"
+   },
+   {
+    "t": "a",
+    "x": "Las rutas de 1 y 2 días están hechas para ti. Puedes llegar en tu carro desde Quito, Santo Domingo o Guayaquil, y moverte fácilmente entre playas. En feriados la ocupación es alta, así que reserva el hospedaje con anticipación."
+   },
+   {
+    "t": "q",
+    "x": "¿Dónde me conviene hospedarme?"
+   },
+   {
+    "t": "a",
+    "x": "Con cuatro bases cubres todo el territorio:"
+   },
+   {
+    "t": "li",
+    "x": "Pedernales o Cojimíes, al norte: playas largas, estuario y la línea equinoccial."
+   },
+   {
+    "t": "li",
+    "x": "Jama (Don Juan, Punta Prieta o El Matal), entre Pedernales y Canoa: hosterías frente al mar y sobre los acantilados, cerca de la Reserva Jama-Coaque; ideal para parejas y para quienes buscan tranquilidad."
+   },
+   {
+    "t": "li",
+    "x": "Canoa, en el centro: ambiente surfero y joven, ideal para parejas y aventura."
+   },
+   {
+    "t": "li",
+    "x": "Bahía de Caráquez, al sur: ciudad tranquila y con todos los servicios, perfecta para familias y adultos mayores. Chone se visita en el día desde aquí."
+   },
+   {
+    "t": "q",
+    "x": "¿Cómo llego y cuánto me demoro entre un lugar y otro?"
+   },
+   {
+    "t": "a",
+    "x": "Te dejo los tiempos aproximados por carretera. Pueden alargarse si hay tramos en reparación: antes de salir, revisa el estado de las vías en el ECU 911, especialmente ahora con la presencia del Fenómeno de El Niño."
+   },
+   {
+    "t": "tab",
+    "head": [
+     "Tramo",
+     "Tiempo aproximado"
+    ],
+    "rows": [
+     [
+      "Quito → Pedernales (vía Santo Domingo)",
+      "4,5 a 5 horas"
+     ],
+     [
+      "Quito → Bahía de Caráquez (vía Santo Domingo)",
+      "6 a 7 horas"
+     ],
+     [
+      "Aeropuerto de Manta → Bahía de Caráquez",
+      "1,5 a 2 horas"
+     ],
+     [
+      "Pedernales → Jama",
+      "1 hora"
+     ],
+     [
+      "Jama → Canoa",
+      "45 minutos"
+     ],
+     [
+      "Canoa → San Vicente → Bahía (puente Los Caras)",
+      "30 minutos"
+     ],
+     [
+      "Bahía de Caráquez → Chone",
+      "1 hora"
+     ],
+     [
+      "Bahía de Caráquez → San Clemente / San Jacinto",
+      "30 a 40 minutos"
+     ]
+    ]
+   },
+   {
+    "t": "q",
+    "x": "¿Cuál es la mejor época para ir?"
+   },
+   {
+    "t": "a",
+    "x": "Depende de lo que busques:"
+   },
+   {
+    "t": "li",
+    "x": "De junio a noviembre es la época seca y nublada: el mar está más movido y, más o menos de junio a septiembre, pasan las ballenas jorobadas."
+   },
+   {
+    "t": "li",
+    "x": "De diciembre a mayo hace más calor y sale el sol, pero también llueve, sobre todo de enero a abril. En esos meses algunos caminos rurales de montaña pueden cerrarse."
+   },
+   {
+    "t": "h",
+    "x": "Si tienes un día"
+   },
+   {
+    "t": "q",
+    "x": "Estoy de pareja y solo tengo un día. ¿Qué hacemos?"
+   },
+   {
+    "t": "a",
+    "x": "Les propongo «Del manglar al cielo», saliendo desde Canoa o Bahía. Es un día intenso y muy completo:"
+   },
+   {
+    "t": "p",
+    "x": "Esfuerzo: medio-alto · Ideal para viajeros nacionales jóvenes y extranjeros aventureros"
+   },
+   {
+    "t": "tab",
+    "head": [
+     "Hora",
+     "Qué haremos",
+     "Consejo de Mana"
+    ],
+    "rows": [
+     [
+      "08:00",
+      "Recorrido en canoa por el túnel de manglar de Isla Corazón, con guías de Asomanglar (salida desde Portovelo)",
+      "Lleven repelente; verán fragatas, garzas y un magnífico bosque de manglar. El refugio abre a las 08:00 y el túnel solo se recorre cerca de la marea alta: confirmen la hora de salida con Asomanglar"
+     ],
+     [
+      "11:30",
+      "Almuerzo de mariscos frente al estuario en San Vicente o en Bahía de Caráquez",
+      "Prueben el ceviche, el viche o el encebollado"
+     ],
+     [
+      "14:00",
+      "Vuelo en parapente biplaza en las lomas de Canoa",
+      "Solo con operadores registrados en el Ministerio de Turismo y piloto biplaza certificado por la AEP; depende del viento"
+     ],
+     [
+      "16:30",
+      "Caminata por la playa de Canoa hacia las cuevas del norte",
+      "Hacerla en marea baja: revisen la tabla de mareas"
+     ],
+     [
+      "18:00",
+      "Atardecer y cena en Canoa",
+      "Los fines de semana suele haber música en vivo"
+     ]
+    ]
+   },
+   {
+    "t": "q",
+    "x": "¿Y si voy con mis hijos?"
+   },
+   {
+    "t": "a",
+    "x": "Para familias tengo «Aves, museo y arena», con base en Bahía de Caráquez. Es tranquilo y los niños se divierten mucho:"
+   },
+   {
+    "t": "p",
+    "x": "Esfuerzo: bajo · Ideal para familias nacionales con niños"
+   },
+   {
+    "t": "tab",
+    "head": [
+     "Hora",
+     "Qué haremos",
+     "Consejo de Mana"
+    ],
+    "rows": [
+     [
+      "08:30",
+      "Isla Corazón: paseo corto en canoa y sendero de madera entre manglares",
+      "El recorrido dura de 2 a 3 horas según la marea; pidan chalecos para los niños"
+     ],
+     [
+      "11:00",
+      "Museo arqueológico de Bahía",
+      "Piezas de las culturas Bahía y Jama-Coaque; buen refugio del sol. Cierra los lunes"
+     ],
+     [
+      "12:30",
+      "Almuerzo en el malecón de Bahía",
+      "Hay opciones sin mariscos para los más pequeños"
+     ],
+     [
+      "14:30",
+      "Playa tranquila en San Clemente o Briceño",
+      "Oleaje más suave que en mar abierto, pero siempre vigilen"
+     ],
+     [
+      "17:30",
+      "Atardecer en el mirador La Cruz o en el Malecón, en Bahía",
+      "Desde La Cruz: vista del estuario y del puente Los Caras. Desde el Malecón: caída del sol"
+     ]
+    ]
+   },
+   {
+    "t": "q",
+    "x": "Viajo con mis padres, que ya son mayores. ¿Qué me sugieres?"
+   },
+   {
+    "t": "a",
+    "x": "«Bahía, ciudad jardín» es perfecto: todo es plano, con sombra, bancas y buena comida."
+   },
+   {
+    "t": "p",
+    "x": "Esfuerzo: bajo · Ideal para adultos mayores nacionales y extranjeros"
+   },
+   {
+    "t": "tab",
+    "head": [
+     "Hora",
+     "Qué haremos",
+     "Consejo de Mana"
+    ],
+    "rows": [
+     [
+      "09:00",
+      "Paseo por el malecón y café frente al estuario",
+      "Terreno plano, con sombra y bancas"
+     ],
+     [
+      "10:30",
+      "Museo arqueológico de Bahía",
+      "Si van en grupo, pidan visita guiada. Cierra los lunes"
+     ],
+     [
+      "12:30",
+      "Almuerzo largo: corviche, tonga o seco de gallina criolla en Bahía. Hay varias opciones",
+      "Lo mejor de la cocina manabita tradicional"
+     ],
+     [
+      "15:30",
+      "Paseo en lancha por la bahía y el estuario, sin desembarcar",
+      "Se ven la marina y las aves del refugio desde el agua"
+     ],
+     [
+      "17:30",
+      "Atardecer en el mirador La Cruz en Bahía (se llega en carro particular o taxi)",
+      "Lleven un abrigo ligero en época seca"
+     ],
+     [
+      "18:30",
+      "Picaditas en el Malecón de Bahía",
+      "Especialmente en la Rotonda, que siempre está muy animada. Recomendable: yogur con pan de yuca (o pan de almidón, como se dice en Manabí)"
+     ]
+    ]
+   },
+   {
+    "t": "q",
+    "x": "Estoy en Pedernales. ¿Hay algo para un día por el norte?"
+   },
+   {
+    "t": "a",
+    "x": "¡Claro! Te propongo «Mitad del Mundo en la playa», que sirve para cualquier grupo. En la mañana, visita el monumento de la línea equinoccial en Pedernales y camina por la playa, en marea baja, hasta Punta Los Frailes, una roca donde descansan las aves marinas a unos 4,5 km al sur. En la tarde, ve a Cojimíes: paseo en lancha por el estuario hasta la Isla del Amor y cena de mariscos. Si viajas con adultos mayores, quédate con el monumento y la lancha."
+   },
+   {
+    "t": "h",
+    "x": "Si tienes dos días"
+   },
+   {
+    "t": "q",
+    "x": "Tenemos un fin de semana en pareja. ¿Qué ruta nos recomiendas?"
+   },
+   {
+    "t": "a",
+    "x": "«Acantilados y atardeceres», entre Jama y Canoa, con una noche en Punta Prieta o Don Juan. Es muy romántica:"
+   },
+   {
+    "t": "p",
+    "x": "Esfuerzo: medio · Ideal para viajeros nacionales y extranjeros"
+   },
+   {
+    "t": "tab",
+    "head": [
+     "Día",
+     "Mañana",
+     "Tarde",
+     "Noche"
+    ],
+    "rows": [
+     [
+      "1",
+      "Llegada a Jama y playa Don Juan, de aguas tranquilas y pesca artesanal",
+      "Punta Prieta: piscina natural de roca en marea alta, acantilados y piqueros",
+      "Cena con vista al mar en una hostería de acantilado"
+     ],
+     [
+      "2",
+      "Caminata al Arco del Amor en Tasaste y playa El Matal",
+      "Bajada a Canoa: parapente biplaza o clase de surf de 2 horas",
+      "Atardecer en Canoa y regreso"
+     ]
+    ]
+   },
+   {
+    "t": "q",
+    "x": "¿Y para una familia en dos días?"
+   },
+   {
+    "t": "a",
+    "x": "«Manglar y granja», con una noche en Bahía. A los niños de 5 a 14 años les encanta:"
+   },
+   {
+    "t": "p",
+    "x": "Esfuerzo: bajo-medio · Ideal para familias nacionales con niños"
+   },
+   {
+    "t": "tab",
+    "head": [
+     "Día",
+     "Mañana",
+     "Tarde",
+     "Noche"
+    ],
+    "rows": [
+     [
+      "1",
+      "Isla Corazón: canoa y sendero entre manglares",
+      "Museo de Bahía y playa del malecón",
+      "Paseo por el malecón y helados en Bahía. En San Vicente los helados “El Cucharón” son recomendados"
+     ],
+     [
+      "2",
+      "Granja agroecológica Río Muchacho, cerca de Canoa (tour de medio día, con reserva previa): animales, cacao y trapiche",
+      "Playa de Canoa: castillos de arena y paseo a caballo por la orilla",
+      "Regreso"
+     ]
+    ]
+   },
+   {
+    "t": "q",
+    "x": "¿Hay una ruta de dos días tranquila para adultos mayores?"
+   },
+   {
+    "t": "a",
+    "x": "Sí: «Sabores del estuario y del campo», con una noche en Bahía. Es ideal también para viajes en familia con abuelos:"
+   },
+   {
+    "t": "p",
+    "x": "Esfuerzo: bajo · Ideal para adultos mayores nacionales y extranjeros"
+   },
+   {
+    "t": "tab",
+    "head": [
+     "Día",
+     "Mañana",
+     "Tarde",
+     "Noche"
+    ],
+    "rows": [
+     [
+      "1",
+      "Llegada a Bahía; malecón y museo arqueológico",
+      "Lancha por el estuario, con vista de Isla Corazón y las fragatas",
+      "Cena tranquila en Bahía. Se está muy a gusto en el Malecón de Bahía"
+     ],
+     [
+      "2",
+      "Traslado a Chone (1 hora): humedal La Segua desde los miradores, hogar de más de 160 especies de aves",
+      "Almuerzo en Chone: queso, cuajada, dulces y cocina ganadera",
+      "Regreso a casa o a Bahía"
+     ]
+    ]
+   },
+   {
+    "t": "p",
+    "x": "Un dato importante: el humedal La Segua tuvo sequía en 2026. Aun así, el mirador de 10 metros, el muelle y el Sendero Los Caimanes funcionan de 06:00 a 18:00 y permiten ver aves desde tierra firme, sin depender del nivel del agua. Los paseos en canoa sí dependen del agua: consúltalos antes con la Asociación de Guías La Segua."
+   },
+   {
+    "t": "h",
+    "x": "Si tienes tres días"
+   },
+   {
+    "t": "q",
+    "x": "Nos gusta la naturaleza y la aventura. ¿Qué hacemos en tres días?"
+   },
+   {
+    "t": "a",
+    "x": "Les va a encantar «Bosque nublado, mar y vuelo», con dos noches: una en Punta Prieta o Jama y otra en Canoa."
+   },
+   {
+    "t": "p",
+    "x": "Esfuerzo: alto · Ideal para extranjeros amantes de la naturaleza y nacionales aventureros"
+   },
+   {
+    "t": "tab",
+    "head": [
+     "Día",
+     "Mañana",
+     "Tarde",
+     "Noche"
+    ],
+    "rows": [
+     [
+      "1",
+      "Llegada a Pedernales y foto en la línea equinoccial",
+      "Playas de Jama: Don Juan y Punta Prieta",
+      "Hostería de acantilado en una de estas playas"
+     ],
+     [
+      "2",
+      "Caminata guiada por la Reserva Jama-Coaque: bosque húmedo y nublado costero, cascadas del río Camarones (solo con reserva previa en tma.earth)",
+      "Finca de cacao fino de aroma en la comunidad de Camarones, con degustación de chocolate",
+      "Traslado a Canoa"
+     ],
+     [
+      "3",
+      "Clase de surf al amanecer",
+      "Parapente biplaza en las lomas de Canoa",
+      "Cena de despedida en Bahía, cruzando el puente Los Caras"
+     ]
+    ]
+   },
+   {
+    "t": "q",
+    "x": "Vamos en familia y a los niños les encantan los animales. ¿Qué nos propones?"
+   },
+   {
+    "t": "a",
+    "x": "«La ruta de los animales», con dos noches en Bahía o Canoa:"
+   },
+   {
+    "t": "p",
+    "x": "Esfuerzo: medio · Ideal para familias nacionales y extranjeras con niños"
+   },
+   {
+    "t": "tab",
+    "head": [
+     "Día",
+     "Mañana",
+     "Tarde",
+     "Noche"
+    ],
+    "rows": [
+     [
+      "1",
+      "Isla Corazón: fragatas, garzas y cangrejos del manglar",
+      "Museo de Bahía y playa",
+      "Malecón"
+     ],
+     [
+      "2",
+      "Granja agroecológica Río Muchacho, cerca de Canoa (con reserva previa): ordeño, cacao y siembra",
+      "Playa de Canoa y caminata corta a las cuevas en marea baja",
+      "Fogata o cine al aire libre, si el hospedaje lo ofrece"
+     ],
+     [
+      "3",
+      "Bosque seco de la reserva Lalo Loor, en Jama: sendero corto con monos aulladores y aves",
+      "Piscina natural de Punta Prieta en marea alta",
+      "Regreso"
+     ]
+    ]
+   },
+   {
+    "t": "q",
+    "x": "Me interesa la historia y la cultura, pero sin caminar mucho."
+   },
+   {
+    "t": "a",
+    "x": "Entonces «Culturas del Pacífico» es para ti, con dos noches en Bahía. Conocerás las culturas Bahía, Jama-Coaque y Manteña, y la cultura viva montubia, a un ritmo cómodo."
+   },
+   {
+    "t": "p",
+    "x": "Esfuerzo: bajo · Ideal para adultos mayores y viajeros culturales"
+   },
+   {
+    "t": "tab",
+    "head": [
+     "Día",
+     "Mañana",
+     "Tarde",
+     "Noche"
+    ],
+    "rows": [
+     [
+      "1",
+      "Museo arqueológico de Bahía: introducción a las culturas Bahía, Jama-Coaque y Manteña",
+      "Lancha por el estuario y la Isla Corazón",
+      "Cena en el malecón o en el restaurante “El Faro”, frente a la iglesia de Bahía"
+     ],
+     [
+      "2",
+      "San Isidro: Museo de la Cultura Montubia, una casa montubia con piezas arqueológicas de la Costa y cocina ancestral (abre todos los días de 09:00 a 16:30)",
+      "Almuerzo en Iche, en la vía San Vicente–San Isidro (abre de miércoles a domingo; reservar antes), y descanso",
+      "Atardecer en el mirador La Cruz o en el Malecón, en Bahía"
+     ],
+     [
+      "3",
+      "Chone: humedal La Segua y mercado",
+      "Almuerzo de cocina ganadera; dulces y lácteos para llevar",
+      "Regreso"
+     ]
+    ]
+   },
+   {
+    "t": "p",
+    "x": "Ten en cuenta que a la Reserva Jama-Coaque se llega por caminos de tierra. Confirma antes el estado de la vía, sobre todo entre enero y abril."
+   },
+   {
+    "t": "h",
+    "x": "Si tienes una semana"
+   },
+   {
+    "t": "q",
+    "x": "Tengo una semana entera. ¿Puedo conocer todo el Norte de Manabí?"
+   },
+   {
+    "t": "a",
+    "x": "¡Sí! En siete días y seis noches recorres los cinco cantones de norte a sur. Puedes entrar por Quito, vía Santo Domingo, y salir por el aeropuerto de Manta, o al revés. La ruta es la misma para todos, pero cada día te propongo una actividad según con quién viajes:"
+   },
+   {
+    "t": "tab",
+    "head": [
+     "Día",
+     "Dormimos en",
+     "Para todos",
+     "Parejas",
+     "Familias",
+     "Adultos mayores"
+    ],
+    "rows": [
+     [
+      "1",
+      "Cojimíes",
+      "Viaje Quito → Pedernales; monumento de la línea equinoccial",
+      "Atardecer en Punta Palmar",
+      "Juegos en la playa de Pedernales",
+      "Llegar temprano y descansar"
+     ],
+     [
+      "2",
+      "Cojimíes",
+      "Lancha por el estuario de Cojimíes e Isla del Amor",
+      "Pesca deportiva o kayak",
+      "Recolección de conchas y aves",
+      "Solo lancha, con almuerzo de encocado y mariscos"
+     ],
+     [
+      "3",
+      "Punta Prieta o Don Juan",
+      "Traslado a Jama; playas Don Juan y Punta Prieta",
+      "Arco del Amor en Tasaste",
+      "Piscina natural de roca",
+      "Hostería con acceso fácil a la playa"
+     ],
+     [
+      "4",
+      "Punta Prieta o Don Juan",
+      "Día de bosque y cacao",
+      "Reserva Jama-Coaque, caminata larga a cascadas",
+      "Reserva Lalo Loor, sendero corto",
+      "Finca de cacao con degustación, sin caminata"
+     ],
+     [
+      "5",
+      "Canoa",
+      "Traslado a Canoa; granja agroecológica Río Muchacho",
+      "Parapente y surf",
+      "Granja y caballos en la playa",
+      "Almuerzo campesino y tarde libre"
+     ],
+     [
+      "6",
+      "Bahía de Caráquez",
+      "Isla Corazón y museo de Bahía",
+      "Museo de la Cultura Montubia en San Isidro y almuerzo en Iche",
+      "Sendero completo de Isla Corazón",
+      "Lancha por el estuario; museo con guía"
+     ],
+     [
+      "7",
+      "Bahía de Caráquez",
+      "En Chone: La Segua, quesos y dulces; salida a Manta o Quito",
+      "Ruta del cacao y chocolate",
+      "Mercado y heladería",
+      "Almuerzo largo y regreso sin prisa"
+     ]
+    ]
+   },
+   {
+    "t": "q",
+    "x": "¿Y si solo tengo un feriado largo de cuatro días?"
+   },
+   {
+    "t": "a",
+    "x": "Puedes hacer una versión corta de la ruta de la semana, durmiendo una noche en cada lugar y viajando de norte a sur:"
+   },
+   {
+    "t": "li",
+    "x": "Día 1, Pedernales y Cojimíes: monumento de la línea equinoccial, playa y paseo en lancha por el estuario."
+   },
+   {
+    "t": "li",
+    "x": "Día 2, Jama: playas Don Juan y Punta Prieta, y atardecer en el Arco del Amor de Tasaste."
+   },
+   {
+    "t": "li",
+    "x": "Día 3, Canoa: granja agroecológica Río Muchacho, playa y, si te animas, parapente o surf."
+   },
+   {
+    "t": "li",
+    "x": "Día 4, Bahía de Caráquez: Isla Corazón y museo arqueológico antes de emprender el regreso."
+   },
+   {
+    "t": "p",
+    "x": "Es una ruta cómoda para hacer en tu propio carro: ningún tramo supera la hora y media de manejo."
+   },
+   {
+    "t": "h",
+    "x": "Otra ruta: sabores, cascadas y río"
+   },
+   {
+    "t": "q",
+    "x": "Ya conozco las playas más famosas. ¿Qué otra ruta me recomiendas?"
+   },
+   {
+    "t": "a",
+    "x": "Te propongo «Sabores, cascadas y río», tres días por rincones menos conocidos de Sucre, San Vicente y Chone, con base en Bahía de Caráquez o San Vicente. Es una ruta para comer bien, bañarse en agua dulce y conocer el campo manabita."
+   },
+   {
+    "t": "p",
+    "x": "Esfuerzo: bajo a medio · Ideal para parejas y familias; adaptable para adultos mayores"
+   },
+   {
+    "t": "tab",
+    "head": [
+     "Día",
+     "Mañana",
+     "Tarde",
+     "Noche"
+    ],
+    "rows": [
+     [
+      "1",
+      "Playas de San Jacinto y San Clemente, al sur de Bahía: playas tranquilas y abiertas (de junio a septiembre se ven ballenas desde la orilla)",
+      "Parque ecológico manglar La Boca, en San Jacinto, en la desembocadura del río Portoviejo: sendero entre manglares y paseo en lancha con los canoeros de la comuna para ver aves (coordinar antes)",
+      "Cena de mariscos frente al mar en San Clemente o San Jacinto"
+     ],
+     [
+      "2",
+      "San Isidro: Museo de la Cultura Montubia y caminata entre huertos frutales hasta la cascada 9 de Octubre (el sendero está en buen estado; mejor con guía local)",
+      "Almuerzo en Iche, en la vía San Vicente–San Isidro: cocina tradicional manabita con maní, de la chef Valentina Álvarez (abre de miércoles a domingo; reservar antes)",
+      "San Vicente: helados en “El Cucharón” y atardecer en Bahía cruzando el puente Los Caras"
+     ],
+     [
+      "3",
+      "Chone: Finca Cascadas El Caracol, en la comunidad Mosquito / San Andrés, con restaurante, baños y duchas; o baño de río en un balneario como La Poza, en Canuto (se llega en vehículo alto o en chiva)",
+      "Almuerzo de chame frito con arroz y plátano; compra de quesos, cuajada y dulces",
+      "Humedal La Segua al atardecer, cuando llegan las aves; regreso"
+     ]
+    ]
+   },
+   {
+    "t": "p",
+    "x": "Para parejas: si están en forma, sumen la cascada Cantiles del Jobo, en La Alianza: se cruza el río en tarabita y se camina de 45 a 60 minutos. Y reserven en Iche con tiempo."
+   },
+   {
+    "t": "p",
+    "x": "Para familias: los balnearios de río de Chone son ideales para niños; elijan uno con salvavidas y poca corriente. La cascada El Caracol es la más cómoda con niños: tiene baños, duchas y restaurante."
+   },
+   {
+    "t": "p",
+    "x": "Para adultos mayores: cambien la caminata a la cascada por una visita pausada al Museo de la Cultura Montubia y vean La Segua desde el mirador. Para un estupendo menú manabita, reserven en Iche con tiempo."
+   },
+   {
+    "t": "q",
+    "x": "¿Qué más puedo hacer en Chone?"
+   },
+   {
+    "t": "a",
+    "x": "Chone es la capital ganadera de Manabí y tiene mucho más que el humedal La Segua:"
+   },
+   {
+    "t": "li",
+    "x": "Balnearios de río: según el Municipio de Chone, el cantón tiene más de 30 balnearios de agua dulce, entre pozas naturales, ríos, cascadas y centros recreativos, repartidos por sus parroquias rurales. Entre los más conocidos están La Poza de Canuto, El Tecal (en Río Santo), Puerto El Bejuco, Dos Bocas, La Poza del Ocho y Las Peñas (en Garrapatilla)."
+   },
+   {
+    "t": "li",
+    "x": "Cascadas: El Caracol, uno de los sitios más emblemáticos, La Guabina y Cantiles del Jobo, a la que se llega en tarabita y con una caminata de casi una hora."
+   },
+   {
+    "t": "li",
+    "x": "Aviturismo: el humedal La Segua, en la parroquia San Antonio, con más de 160 especies de aves registradas."
+   },
+   {
+    "t": "li",
+    "x": "Gastronomía: el chame frito, pescado de agua dulce típico de la zona, y los lácteos y dulces de las fincas ganaderas. Para una pausa, está el centro recreacional Café Color Tierra."
+   },
+   {
+    "t": "li",
+    "x": "Carnaval: es una de las fiestas que más visitantes atrae, con música y actividades en los balnearios."
+   },
+   {
+    "t": "li",
+    "x": "Ciudad del Conocimiento: el parque recreativo, cultural y deportivo más grande del norte de Manabí. Tiene 12 hectáreas, está junto a la ULEAM y a varios colegios, y ya abrió al público."
+   },
+   {
+    "t": "h",
+    "x": "Horarios, tarifas y contactos"
+   },
+   {
+    "t": "q",
+    "x": "¿Dónde consulto horarios y precios?"
+   },
+   {
+    "t": "a",
+    "x": "Aquí tienes los datos que más me preguntan. Los precios son referenciales (noviembre de 2026) y pueden cambiar según la temporada, así que confírmalos antes de ir:"
+   },
+   {
+    "t": "tab",
+    "head": [
+     "Lugar",
+     "Horario",
+     "Tarifas y reservas"
+    ],
+    "rows": [
+     [
+      "Isla Corazón (Asomanglar, salida desde Portovelo)",
+      "Todos los días, de 08:00 a 16:00. Para entrar a los túneles de manglar, ir con marea alta",
+      "Ingreso gratuito. Con guía: sendero (2 h) $10 una persona o $5 por persona en grupos de 5 a 10; aves (2 h) $15 o $10; túneles, aves y sendero (4 h) $20 o $12"
+     ],
+     [
+      "Museo Bahía de Caráquez",
+      "Martes a viernes, de 09:30 a 16:30. Sábados, domingos y feriados, de 10:00 a 16:00. Lunes cerrado",
+      "Entrada gratuita. Si van en grupo, pidan visita guiada"
+     ],
+     [
+      "Museo de la Cultura Montubia (San Isidro)",
+      "Todos los días, de 09:00 a 16:30",
+      "Adultos $1; jóvenes $0,50; niños hasta 10 años gratis; 50 % de descuento para grupos familiares y escolares"
+     ],
+     [
+      "Iche (vía San Vicente–San Isidro)",
+      "Miércoles a domingo (puede variar según la temporada)",
+      "Con reserva: 095 969 9262"
+     ],
+     [
+      "Granja Río Muchacho (cerca de Canoa)",
+      "Recibe visitas de un día. La Aventura Familiar va de 10:00 a 16:00",
+      "Autoguiado $6 (niños $3); medio día $15, o $20 con almuerzo; Aventura Familiar $25 (niños $15), con almuerzo y taller de chocolate; «De la huerta a la mesa» $60"
+     ],
+     [
+      "Humedal La Segua (Chone)",
+      "Mirador de 10 metros, muelle y Sendero Los Caimanes: de 06:00 a 18:00",
+      "Los paseos en canoa dependen del nivel del agua: consultar a la Asociación de Guías La Segua"
+     ],
+     [
+      "Manglar La Boca (San Jacinto)",
+      "Paseos en lancha, aves y sendero; coordinar antes",
+      "Paseo Comunitario Manglar La Boca: 098 898 8583. Pascualito Aventura: 098 889 3612 y 099 398 2053"
+     ],
+     [
+      "Finca Cascadas El Caracol (comunidad Mosquito / San Andrés, Chone)",
+      "Lunes a viernes, de 10:00 a 17:00. Sábados, domingos y feriados, de 09:00 a 18:00",
+      "Restaurante, baños, duchas, camping y guías"
+     ],
+     [
+      "Café Color Tierra (Chone)",
+      "De día; más concurrido los fines de semana y feriados",
+      "Contacto: 098 032 2134"
+     ]
+    ]
+   },
+   {
+    "t": "h",
+    "x": "Consejos de Mana"
+   },
+   {
+    "t": "q",
+    "x": "¿Qué precauciones debo tomar?"
+   },
+   {
+    "t": "a",
+    "x": "Te dejo mis consejos para que disfrutes con tranquilidad:"
+   },
+   {
+    "t": "li",
+    "x": "En el mar: en Canoa, Pedernales y Jama hay corrientes. Báñate solo en zonas señalizadas y con marea favorable, sobre todo si vas con niños."
+   },
+   {
+    "t": "li",
+    "x": "En la aventura: contrata el parapente solo con operadores registrados en el Ministerio de Turismo. Pide ver la licencia de guía especializado de aventura en parapente del MINTUR y la certificación de piloto biplaza (T2) de la Asociación Ecuatoriana de Pilotos y Profesionales de Parapente (AEP), y verifica que el equipo esté revisado."
+   },
+   {
+    "t": "li",
+    "x": "Con adultos mayores: evita los senderos de Jama-Coaque, las cuevas de Canoa y los paseos largos en canoa; prefiere la lancha, los malecones y los museos. Pregunta antes por baños y rampas."
+   },
+   {
+    "t": "li",
+    "x": "En temporada de lluvias: entre enero y abril, y cuando llueve fuera de temporada, los caminos rurales a la Reserva Jama-Coaque, a las fincas y a las cascadas pueden quedar intransitables. Revisa el ECU 911 antes de salir. El camino lastrado a Río Muchacho está en buen estado, pero maneja con precaución."
+   },
+   {
+    "t": "li",
+    "x": "Dinero: lleva efectivo en dólares en pequeñas denominaciones; los cajeros están en Pedernales, Bahía de Caráquez y Chone."
+   },
+   {
+    "t": "li",
+    "x": "Reservas: en feriados reserva con anticipación. Confirma antes de salir los horarios de Isla Corazón (dependen de la marea) y de los museos (el de Bahía cierra los lunes) y que Iche abre de miércoles a domingo; la Reserva Jama-Coaque y las granjas solo reciben con reserva previa."
+   },
+   {
+    "t": "q",
+    "x": "¡Gracias, Mana!"
+   },
+   {
+    "t": "a",
+    "x": "¡Con gusto! El Norte de Manabí te espera con su mar, su manglar, su bosque y su gente. Si me cuentas tus fechas y tus gustos, te armo un recorrido a tu medida."
+   }
+  ]
+ },
+ "transporte": {
+  "titulo": "Cómo llegar y moverte por el Norte de Manabí",
+  "subtitulo": "Transporte desde Quito, Guayaquil, Santo Domingo, Manta, Portoviejo y Cuenca, y entre Pedernales, Jama, San Vicente, Sucre y Chone",
+  "bloques": [
+   {
+    "t": "h",
+    "x": "Para llegar"
+   },
+   {
+    "t": "q",
+    "x": "¿Cómo llego al Norte de Manabí en bus desde otras ciudades?"
+   },
+   {
+    "t": "a",
+    "x": "Hay tres puertas de entrada: por el norte, desde Santo Domingo y El Carmen, o desde La Concordia, hasta Pedernales; por el centro, desde Chone hacia Bahía de Caráquez y San Vicente; y por el sur, desde Portoviejo y Manta. Los valores que te doy son referenciales: confírmalos en la boletería. Los adultos mayores, los niños y las personas con discapacidad pagan la mitad, y a la tarifa se suma la tasa de uso de la terminal."
+   },
+   {
+    "t": "tab",
+    "head": [
+     "Desde",
+     "Hasta",
+     "Empresas",
+     "Tiempo",
+     "Pasaje referencial"
+    ],
+    "rows": [
+     [
+      "Quito (Quitumbe y Carcelén)",
+      "Pedernales",
+      "Trans Vencedores, Cooperativa Alóag",
+      "4,5 a 5,5 horas",
+      "USD 9 a 14"
+     ],
+     [
+      "Quito",
+      "Chone, Bahía de Caráquez, San Vicente y Canoa",
+      "Reina del Camino, Carlos Alberto Aray",
+      "6 a 8 horas",
+      "USD 13 a 19"
+     ],
+     [
+      "Guayaquil (Terminal Terrestre)",
+      "Bahía de Caráquez, San Vicente y Chone",
+      "Reina del Camino, Coactur, Carlos Alberto Aray",
+      "5 a 6 horas",
+      "USD 9 a 12"
+     ],
+     [
+      "Guayaquil",
+      "Jama y Pedernales",
+      "Con trasbordo en Bahía, San Vicente o Chone",
+      "8 a 9 horas",
+      "USD 13 a 17"
+     ],
+     [
+      "Santo Domingo",
+      "Pedernales (vía El Carmen)",
+      "Buses de paso de las rutas Quito–Pedernales",
+      "2 a 2,5 horas",
+      "USD 4 a 6"
+     ],
+     [
+      "Santo Domingo",
+      "Chone y Bahía de Caráquez",
+      "Reina del Camino, Carlos Alberto Aray",
+      "3 horas a Chone; 4 a 4,5 a Bahía",
+      "USD 6 a 10"
+     ],
+     [
+      "Manta",
+      "Bahía de Caráquez y San Vicente",
+      "Cooperativas manabitas (Coactur, Reina del Camino, entre otras)",
+      "1,5 a 2 horas",
+      "USD 3 a 4,50"
+     ],
+     [
+      "Portoviejo",
+      "Bahía de Caráquez, San Vicente y Chone",
+      "Carlos Alberto Aray, Coactur, Reina del Camino",
+      "1 a 1,5 horas",
+      "USD 2,50 a 4,50"
+     ],
+     [
+      "Cuenca",
+      "Bahía de Caráquez (no hay bus directo)",
+      "Cuenca–Guayaquil y luego una cooperativa manabita",
+      "9 a 10 horas con trasbordo",
+      "USD 21 a 24"
+     ]
+    ]
+   },
+   {
+    "t": "q",
+    "x": "¿Puedo llegar en avión?"
+   },
+   {
+    "t": "a",
+    "x": "Sí. El aeropuerto comercial más cercano es el Eloy Alfaro de Manta, con vuelos directos desde Quito de LATAM y Avianca (unos 50 minutos). Desde Cuenca lo habitual es volar con conexión en Quito. También hay vuelos internacionales directos desde ciudad de Panamá con Copa Airlines. Del aeropuerto a Bahía de Caráquez hay entre 1,5 y 2 horas en taxi, o puedes tomar un bus en la terminal de Manta."
+   },
+   {
+    "t": "q",
+    "x": "¿Y si voy en mi propio carro?"
+   },
+   {
+    "t": "a",
+    "x": "Te dejo las rutas más usadas con su distancia, el tiempo y lo que gastarías en gasolina Extra o Ecopaís (USD 3,12 el galón desde el 12 de noviembre de 2026), para un auto que rinde unos 35 km por galón. Los peajes van aparte. Antes de salir revisa el estado de las vías en el ECU 911: con El Niño puede haber cierres, sobre todo en la vía Alóag–Santo Domingo, y conviene manejar de día."
+   },
+   {
+    "t": "tab",
+    "head": [
+     "Desde",
+     "Ruta recomendada",
+     "Distancia",
+     "Tiempo",
+     "Gasolina (ida)"
+    ],
+    "rows": [
+     [
+      "Quito → Pedernales",
+      "Alóag – Santo Domingo – El Carmen",
+      "266 km",
+      "3,5 a 4,5 horas",
+      "USD 24"
+     ],
+     [
+      "Quito → Pedernales (alternativa)",
+      "Calacalí – Los Bancos – Pedro Vicente Maldonado – La Concordia",
+      "280 km",
+      "4 a 5 horas",
+      "USD 25"
+     ],
+     [
+      "Quito → Bahía de Caráquez",
+      "Santo Domingo – El Carmen – Chone – Tosagua",
+      "330 km",
+      "5,5 a 6,5 horas",
+      "USD 29"
+     ],
+     [
+      "Guayaquil → Bahía de Caráquez",
+      "Jipijapa – Portoviejo – Rocafuerte – Tosagua",
+      "260 km",
+      "4 a 5 horas",
+      "USD 23"
+     ],
+     [
+      "Santo Domingo → Pedernales",
+      "El Carmen",
+      "140 km",
+      "2 a 2,5 horas",
+      "USD 12"
+     ],
+     [
+      "Santo Domingo → Chone",
+      "El Carmen – Flavio Alfaro",
+      "150 km",
+      "2,5 a 3 horas",
+      "USD 13"
+     ],
+     [
+      "Manta → Bahía de Caráquez",
+      "Rocafuerte – Tosagua, o por la costa (San Jacinto – San Clemente)",
+      "80 km",
+      "1,25 a 1,5 horas",
+      "USD 7"
+     ],
+     [
+      "Portoviejo → Bahía de Caráquez",
+      "Rocafuerte – Tosagua",
+      "70 km",
+      "1 a 1,25 horas",
+      "USD 6"
+     ],
+     [
+      "Cuenca → Bahía de Caráquez",
+      "Molleturo – Guayaquil, y desde ahí como desde Guayaquil",
+      "460 km",
+      "8 a 9 horas",
+      "USD 41"
+     ]
+    ]
+   },
+   {
+    "t": "p",
+    "x": "Dos consejos para el camino:"
+   },
+   {
+    "t": "li",
+    "x": "Alternativa desde Quito: si la vía Alóag–Santo Domingo está cerrada o con mucha neblina, baja por Calacalí, Los Bancos y Pedro Vicente Maldonado hasta La Concordia, y empalma ahí con la vía a Pedernales."
+   },
+   {
+    "t": "li",
+    "x": "Por la costa: desde Pedernales puedes seguir por la Ruta del Spondylus, pasando por Jama y Canoa, hasta San Vicente y Bahía. Es más largo que ir por Chone, pero es el recorrido más bonito."
+   },
+   {
+    "t": "h",
+    "x": "Para moverte en la zona"
+   },
+   {
+    "t": "q",
+    "x": "Ya estoy allá. ¿Cómo me muevo entre los cantones?"
+   },
+   {
+    "t": "a",
+    "x": "La Ruta del Spondylus une Pedernales, Jama, Canoa y San Vicente por la costa, y el puente Los Caras, de casi 2 km, cruza el estuario del río Chone hasta Bahía de Caráquez. Chone queda tierra adentro, a una hora de Bahía por Tosagua. Por la ruta costera pasan buses intercantonales con frecuencia: los tomas en la terminal o haciendo la parada en la vía."
+   },
+   {
+    "t": "tab",
+    "head": [
+     "Tramo",
+     "Distancia aproximada",
+     "Tiempo en bus",
+     "Pasaje referencial"
+    ],
+    "rows": [
+     [
+      "Pedernales → Cojimíes",
+      "38 km",
+      "45 minutos",
+      "USD 1 a 1,50"
+     ],
+     [
+      "Pedernales → Jama",
+      "48 km",
+      "1 hora",
+      "USD 1,50 a 2,50"
+     ],
+     [
+      "Jama → Canoa",
+      "42 km",
+      "45 minutos",
+      "USD 1,50 a 2"
+     ],
+     [
+      "Canoa → San Vicente",
+      "17 km",
+      "20 a 30 minutos",
+      "USD 0,75 a 1"
+     ],
+     [
+      "San Vicente → Bahía de Caráquez (puente Los Caras)",
+      "5 km",
+      "10 a 15 minutos",
+      "USD 0,35 a 0,50"
+     ],
+     [
+      "Bahía de Caráquez → Chone (vía Tosagua)",
+      "50 km",
+      "1 hora a 1 hora 15",
+      "USD 1,50 a 2,50"
+     ]
+    ]
+   },
+   {
+    "t": "q",
+    "x": "¿Y para moverme dentro de cada ciudad?"
+   },
+   {
+    "t": "a",
+    "x": "Tienes varias opciones, todas económicas:"
+   },
+   {
+    "t": "li",
+    "x": "Tricimotos: son el transporte más común para tramos cortos en Pedernales, Jama, San Vicente y Chone: del centro a la playa, a la terminal o a tu hospedaje. Una carrera dentro de la ciudad cuesta entre USD 0,50 y 1,50 según la distancia. Acuerda el precio antes de subir. En Bahía de Caráquez no circulan tricimotos: ahí solo operan bici-taxis."
+   },
+   {
+    "t": "li",
+    "x": "Bici-taxis: en Bahía de Caráquez, ecociudad desde 1999, circulan los triciclos a pedal o eco-taxis, ideales para recorrer el malecón sin apuro. Cuestan alrededor de USD 0,50 a 1."
+   },
+   {
+    "t": "li",
+    "x": "Taxis: hay cooperativas en Pedernales, Bahía de Caráquez, San Vicente y Chone. Usa taxis de cooperativa autorizada, con placa naranja y número visible. Dentro de la ciudad la carrera va de USD 1,50 a 3; para ir a otro cantón o contratarlo por horas, pacta el valor antes."
+   },
+   {
+    "t": "li",
+    "x": "Buses urbanos: Chone tiene buses urbanos y buses intracantonales hacia sus parroquias rurales, y entre Bahía y San Vicente circulan buses locales. El pasaje urbano ronda USD 0,30 a 0,40."
+   },
+   {
+    "t": "li",
+    "x": "Camionetas de alquiler: para llegar a fincas, cascadas o a la Reserva Jama-Coaque se contratan en Jama, Pedernales o Chone; pregunta en tu hospedaje."
+   },
+   {
+    "t": "li",
+    "x": "De noche: pide el taxi por teléfono a una cooperativa o a través de tu hospedaje, y lleva billetes pequeños."
+   },
+   {
+    "t": "p",
+    "x": "Valores referenciales a noviembre de 2026. Los pasajes interprovinciales e intraprovinciales ya incluyen el alza del 25 % de la ANT; las tarifas de tricimotos, bici-taxis, taxis y buses urbanos las regula cada municipio y pueden variar. El gasto en gasolina es solo de ida y no incluye peajes. Confirma siempre antes de viajar."
+   },
+   {
+    "t": "q",
+    "x": "¡Gracias, Mana!"
+   },
+   {
+    "t": "a",
+    "x": "¡Buen viaje! Cuando ya sepas cómo llegas, pregúntame por los itinerarios de uno, dos, tres días o una semana y te armo el recorrido a tu medida."
+   }
+  ]
+ }
+}
