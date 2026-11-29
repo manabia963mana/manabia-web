@@ -715,6 +715,11 @@ def respuesta_sin_info(canton: str = "", fuera_de_zona: bool = False) -> dict:
             }
     return {"respuesta": f"{base} ¿Qué necesitas? 🌊", "contexto": {}}
 
+@app.get("/mana/estado")
+def estado_mana(probar: bool = False):
+    return claude_mana.diagnostico(probar)
+
+
 @app.post("/mana/chat")
 def chat_mana(request: PreguntaRequest, http_request: Request = None):
     # Envolvente: maneja mensajes de "repíteme eso" / "no entendí" ANTES de
