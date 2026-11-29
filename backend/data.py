@@ -72,6 +72,9 @@ PALABRAS_CONOCIDAS = {
     "canton", "cantones", "parroquia", "parroquias", "pertenece",
 }
 
+# Nombres propios o palabras reales que el corrector NO debe tocar ("Iche" se volvía "ceviche").
+PALABRAS_PROTEGIDAS = {"iche", "mana", "manabia", "viche", "fuegos", "tonga", "corviche", "chame", "tasaste", "cojimies", "muchacho", "segua", "quito", "bus", "buses", "guayaquil", "manta", "cuenca", "portoviejo", "taxi", "taxis", "vuelo", "vuelos", "avion", "carro", "auto", "peaje", "gasolina", "tricimoto", "tricimotos", "pasaje", "pasajes", "ruta", "rutas", "dias", "dia", "semana", "feriado", "ninos", "hijos", "pareja", "familia", "padres", "mayores", "precio", "precios", "cuesta", "horario", "horarios", "entrada", "abre", "cierra", "santo", "domingo", "carmen", "concordia", "tosagua", "canoa", "jama"}
+
 def corregir_typos(texto: str) -> str:
     """Corrige errores de tipeo leves (1-2 letras de diferencia) comparando cada
     palabra contra el diccionario de palabras clave conocidas de Mana. Se excluyen
@@ -88,7 +91,7 @@ def corregir_typos(texto: str) -> str:
     for palabra in palabras:
         base = palabra.strip(".,;:!?¡¿")
         base_norm = normalizar(base)
-        if len(base) >= 3 and base_norm not in STOPWORDS_CORTAS:
+        if len(base) >= 3 and base_norm not in STOPWORDS_CORTAS and base_norm not in PALABRAS_PROTEGIDAS:
             coincidencia = difflib.get_close_matches(base_norm, PALABRAS_CONOCIDAS, n=1, cutoff=0.7)
             if coincidencia and coincidencia[0] != base_norm:
                 corregidas.append(coincidencia[0])
@@ -150,6 +153,104 @@ def es_codigo_plus(valor):
         return False
     s = valor.strip()
     return bool(_re_modulo.match(r"^[23456789CFGHJMPQRVWX]{4,8}\+[23456789CFGHJMPQRVWX]{2,3}", s.upper()))
+
+
+# ---- Decodificador de Códigos Plus (Open Location Code), sin dependencias ----
+_OLC_ALFABETO = "23456789CFGHJMPQRVWX"
+# Centros de referencia por cantón para recuperar códigos CORTOS ("QPXP+42Q, Jama").
+_REF_CANTONES = {
+    "pedernales": (0.07, -80.05), "jama": (-0.20, -80.27), "san vicente": (-0.60, -80.40),
+    "bahia de caraquez": (-0.60, -80.42), "sucre": (-0.61, -80.43), "chone": (-0.68, -80.10),
+}
+_REF_NORTE_MANABI = (-0.30, -80.20)
+
+def _olc_prefijo(lat, lng, n):
+    """Primeros n caracteres (n par, <=8) del código completo de un punto."""
+    la, ln, r, out = lat + 90, lng + 180, 20.0, ""
+    for _ in range(n // 2):
+        dl, dn = int(la // r), int(ln // r)
+        out += _OLC_ALFABETO[dl] + _OLC_ALFABETO[dn]
+        la -= dl * r
+        ln -= dn * r
+        r /= 20
+    return out
+
+def decodificar_codigo_plus(codigo, canton="", texto_extra=""):
+    """(lat, lng) del centro de un Código Plus, o (None, None) si no hay
+    precisión suficiente. Los cortos se completan con el centro del cantón."""
+    if not es_codigo_plus(codigo):
+        return None, None
+    m = _re_modulo.match(r"^([23456789CFGHJMPQRVWX]{4,8})\+([23456789CFGHJMPQRVWX]{0,3})", codigo.strip().upper())
+    if not m or len(m.group(2)) < 2:
+        return None, None
+    antes, despues = m.group(1), m.group(2)
+    faltan = 8 - len(antes)
+    ref = None
+    if faltan:
+        pista = normalizar(f"{canton} {codigo} {texto_extra}")
+        for k, v in _REF_CANTONES.items():
+            if k in pista:
+                ref = v
+                break
+        ref = ref or _REF_NORTE_MANABI
+        antes = _olc_prefijo(ref[0], ref[1], faltan) + antes
+    # 4 parejas (8 dígitos): resoluciones 20, 1, 0.05, 0.0025 grados
+    lat, lng, r = -90.0, -180.0, 20.0
+    for i in range(0, 8, 2):
+        lat += _OLC_ALFABETO.index(antes[i]) * r
+        lng += _OLC_ALFABETO.index(antes[i + 1]) * r
+        if i < 6:
+            r /= 20
+    # r = 0.0025 (celda de 8 dígitos)
+    r8 = r
+    if len(despues) >= 2:
+        lat += _OLC_ALFABETO.index(despues[0]) * (r8 / 20)
+        lng += _OLC_ALFABETO.index(despues[1]) * (r8 / 20)
+        alto = ancho = r8 / 20
+    if len(despues) == 3:
+        alto, ancho = alto / 5, ancho / 4
+        idx = _OLC_ALFABETO.index(despues[2])
+        lat += (idx // 4) * alto
+        lng += (idx % 4) * ancho
+    c_lat, c_lng = lat + alto / 2, lng + ancho / 2
+    if faltan:
+        res = 20.0 ** (2 - faltan / 2)  # tamaño de la celda omitida (1° con 4 faltantes)
+        medio = res / 2
+        if ref[0] - c_lat > medio:
+            c_lat += res
+        elif ref[0] - c_lat < -medio:
+            c_lat -= res
+        if ref[1] - c_lng > medio:
+            c_lng += res
+        elif ref[1] - c_lng < -medio:
+            c_lng -= res
+    if not (-5.0 <= c_lat <= 2.0 and -82.0 <= c_lng <= -75.0):
+        return None, None  # fuera de Ecuador: no se confía
+    return round(c_lat, 6), round(c_lng, 6)
+
+
+def validar_coordenada_canton(lat, lng, canton="", tolerancia=0.45):
+    """Comprueba que un punto caiga cerca del cantón declarado. Si el signo de la
+    latitud parece faltar (DMS sin S/N), lo corrige; si sigue lejos, devuelve
+    (None, None) para que el mapa use la dirección en vez de poner un pin falso."""
+    if lat is None or lng is None:
+        return None, None
+    pista = normalizar(canton)
+    ref = None
+    for k, v in _REF_CANTONES.items():
+        if k in pista:
+            ref = v
+            break
+    if ref is None:
+        ref = _REF_NORTE_MANABI
+        tolerancia = 1.2
+    def cerca(a, b):
+        return abs(a - ref[0]) <= tolerancia and abs(b - ref[1]) <= tolerancia
+    if cerca(lat, lng):
+        return lat, lng
+    if cerca(-lat, lng):
+        return -lat, lng
+    return None, None
 
 def _parsear_candidatos_magnitud(valor):
     """Convierte un valor de coordenada a una LISTA de posibles magnitudes
@@ -489,10 +590,14 @@ def buscar_lugares(consulta: str = "", canton: str = "", categoria: str = "", ta
             # Embeddings_Status, Prioridad_IA, Relacionado_Con, Score_Calidad_Datos,
             # Persona de contacto) — son metadata de gestión, no información para el público.
         }
-        if col_lat and not item["CodigoPlus"]:
+        if item["CodigoPlus"]:
+            item["Lat"], item["Lng"] = decodificar_codigo_plus(
+                item["CodigoPlus"], item["Cantón"], f'{item["Parroquia"]} {item["Dirección"]}')
+        elif col_lat:
             item["Lat"], item["Lng"] = limpiar_par_coordenadas(
                 row.get(col_lat, ""), row.get(col_lng, "") if col_lng else ""
             )
+        item["Lat"], item["Lng"] = validar_coordenada_canton(item["Lat"], item["Lng"], item["Cantón"])
         result.append(item)
 
     print(f"Resultado final: {len(result)} lugares")
