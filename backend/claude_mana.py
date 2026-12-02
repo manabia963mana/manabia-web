@@ -107,7 +107,7 @@ def consultar(pregunta, historial, lugares, guias, ip="0"):
         r = requests.post(
             API_URL,
             headers={"x-api-key": os.environ["ANTHROPIC_API_KEY"], "anthropic-version": "2023-06-01", "content-type": "application/json"},
-            json={"model": MODELO, "max_tokens": MAX_TOKENS_SALIDA, "temperature": 0.2, "system": SISTEMA, "messages": mensajes},
+            json={"model": MODELO, "max_tokens": MAX_TOKENS_SALIDA, "system": SISTEMA, "messages": mensajes},
             timeout=TIMEOUT_S,
         )
         if r.status_code != 200:
