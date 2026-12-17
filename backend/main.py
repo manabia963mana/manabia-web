@@ -3,7 +3,7 @@ from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
-from data import buscar_lugares, buscar_eventos, obtener_cantones, obtener_comunidad, interpretar_consulta, normalizar, corregir_typos, construir_whatsapp_link, construir_maps_link, MESES_ES
+from data import buscar_lugares, buscar_eventos, obtener_cantones, obtener_comunidad, interpretar_consulta, normalizar, corregir_typos, construir_whatsapp_link, construir_maps_link, MESES_ES, SUBCATEGORIAS_ESPECIFICAS
 import conocimiento
 import claude_mana
 
@@ -88,7 +88,7 @@ def health():
     return {"status": "ok"}
 
 @app.get("/lugares")
-def lugares(canton: str = "", categoria: str = "", consulta: str = ""):
+def lugares(canton: str = "", categoria: str = "", consulta: str = "", todos: bool = False):
     consulta = corregir_typos(consulta) if consulta else consulta
 
     # Si la persona escribió 1 o 2 palabras (sin elegir categoría manual en el
@@ -119,6 +119,10 @@ def lugares(canton: str = "", categoria: str = "", consulta: str = ""):
         resultados = []
     else:
         resultados = buscar_lugares(consulta=consulta, canton=canton) if (consulta or canton) else []
+        # El mapa pide TODOS los lugares cuando no hay filtros (todos=1). Antes devolvía una lista
+        # vacía y el mapa decía "No hay lugares para ese filtro".
+        if not resultados and todos and not consulta:
+            resultados = buscar_lugares(canton=canton) if canton else buscar_lugares()
 
     # 2. Si no encontró nada (o se saltó a propósito) y NO se eligió una
     # categoría manual en el dropdown, se intenta detectar la categoría real a
@@ -717,7 +721,15 @@ def respuesta_sin_info(canton: str = "", fuera_de_zona: bool = False) -> dict:
 
 @app.get("/mana/estado")
 def estado_mana(probar: bool = False):
-    return claude_mana.diagnostico(probar)
+    info = claude_mana.diagnostico(probar)
+    # Qué conocimiento cargó este servidor (para comprobar que los archivos se subieron bien)
+    info["conocimiento"] = {
+        "guias_rutas_y_transporte": len(conocimiento.CHUNKS),
+        "textos_de_la_pagina": len(conocimiento.SITIO),
+        "documentos_de_la_pagina": sorted({c["doc"] for c in conocimiento.SITIO}),
+        "lugares_en_la_base": len(buscar_lugares()),
+    }
+    return info
 
 
 @app.post("/mana/chat")
@@ -755,10 +767,12 @@ def chat_mana(request: PreguntaRequest, http_request: Request = None):
     ip = _ip_cliente(http_request)
     historial_previo = (request.contexto or {}).get("historial", []) if request.contexto else []
 
-    resultado = _responder_con_guia(request, ip, historial_previo)
+    resultado = (_responder_por_atributo(request) or _responder_con_guia(request, ip, historial_previo)
+                 or _responder_con_conocimiento(request, ip, historial_previo))
     if resultado is None:
         resultado = _chat_mana_interno(request)
-        resultado = _refinar_con_claude(request, resultado, ip, historial_previo)
+        organizado = _organizar_por_tipo(request, resultado, ip, historial_previo)
+        resultado = organizado if organizado is not None else _refinar_con_claude(request, resultado, ip, historial_previo)
     resultado.pop("_resultados", None)
     resultado.pop("_filtros", None)
 
@@ -791,6 +805,91 @@ CLAVES_GUIA = {
     "ruta_pareja": ["r8", "r12"], "ruta_familia": ["r9", "r13"], "ruta_un_dia": ["r8", "r9", "r10"],
 }
 UMBRAL_GUIA = 5.0
+
+# ───────────────────────── Búsqueda por característica (mascotas, niños, WiFi…) ─────────────────────────
+# Se revisa la columna correspondiente de la base. Si esa columna aún no tiene datos, Mana lo dice
+# con honestidad en vez de adivinar con la descripción.
+ATRIBUTOS = [
+    {"patron": r"mascota|perro|gato|pet ?friendly|petfriendly", "col": "Pet Friendly", "modo": "si",
+     "titulo": "aceptan mascotas", "falta": "qué lugares aceptan mascotas"},
+    {"patron": r"\bni(n|ñ)(o|a)s?\b|\bbebes?\b|\bhij(o|a)s\b|\bchicos\b", "col": "Es para niños", "modo": "si",
+     "titulo": "aptos para niños", "falta": "qué lugares son aptos para niños"},
+    {"patron": r"wi ?-?fi|internet", "col": "WiFi", "modo": "si",
+     "titulo": "tienen WiFi", "falta": "qué lugares tienen WiFi"},
+    {"patron": r"parqueadero|parking|estacionamiento|aparcamiento", "col": "Parking", "modo": "si",
+     "titulo": "tienen parqueadero", "falta": "qué lugares tienen parqueadero"},
+    {"patron": r"tarjeta", "col": "Métodos de pago", "modo": "contiene", "buscar": "tarjeta",
+     "titulo": "aceptan tarjeta", "falta": "qué lugares aceptan tarjeta"},
+    {"patron": r"ingles|english", "col": "Idiomas", "modo": "contiene", "buscar": "ingl",
+     "titulo": "atienden en inglés", "falta": "qué lugares atienden en inglés"},
+]
+_PALABRAS_RUTA = ("ruta", "itinerario", "dias", "semana", "feriado", "viaje")
+
+def _cumple_atributo(lugar: dict, attr: dict) -> bool:
+    v = normalizar(str(lugar.get(attr["col"], "") or ""))
+    if not v:
+        return False
+    if attr["modo"] == "contiene":
+        return attr["buscar"] in v
+    return v in ("si", "yes", "true", "x", "1", "verdadero") or v.startswith("si ") or v.startswith("si,")
+
+def _detectar_atributo(texto_norm: str):
+    for a in ATRIBUTOS:
+        if re.search(a["patron"], texto_norm):
+            return a
+    return None
+
+def _pool_busqueda(categoria: str, canton: str) -> list:
+    if categoria and categoria != "GENERAL":
+        return buscar_por_grupo_categorias(expandir_grupo_de_categoria(categoria), canton)
+    return buscar_lugares(canton=canton)
+
+def _responder_por_atributo(request: PreguntaRequest):
+    texto = corregir_typos(request.texto.strip())
+    texto_norm = normalizar(texto)
+    ctx = request.contexto or {}
+    if not texto or es_continuacion(texto_norm) or ctx.get("categoria_seguimiento"):
+        return None
+    if any(p in texto_norm.split() or p in texto_norm for p in _PALABRAS_RUTA):
+        return None
+    attr = _detectar_atributo(texto_norm)
+    if not attr:
+        return None
+    categoria, canton = interpretar_consulta(texto)
+    pool = _pool_busqueda(categoria, canton)
+    zona = _zona(canton)
+    donde = f" en {zona}" if zona else " en el Norte de Manabí"
+    tipo = (categoria.split(",")[0].strip().lower() if categoria and categoria != "GENERAL" else "")
+    todos = buscar_lugares()
+    if not any(str(l.get(attr["col"], "") or "").strip() for l in todos):
+        msg = (f"Todavía no tengo registrado en la base de datos {attr['falta']}: ese dato aún no está verificado, y no quiero darte información que no esté comprobada. "
+               "Lo más seguro es confirmarlo directamente con el lugar por teléfono o WhatsApp.")
+        if pool and tipo:
+            resp, ctx_n, mostrados = armar_respuesta(pool, canton, categoria, offset=0, consulta="",
+                                                     intro_custom=msg + f"\n\nMientras tanto, estas son las opciones de {tipo}{donde}:\n\n")
+            return {"respuesta": resp, "contexto": ctx_n, "lugares": mostrados}
+        return {"respuesta": msg + " ¿Te ayudo a buscar algún lugar en concreto? 🌊", "contexto": {}}
+    cumplen = [l for l in pool if _cumple_atributo(l, attr)]
+    if not cumplen:
+        def _registrado(l):
+            return normalizar(str(l.get(attr["col"], "") or "")) not in ("", "n/d", "nd", "n/a", "sin dato")
+        con_dato = sum(1 for l in pool if _registrado(l))
+        if pool and con_dato == 0:
+            que = f"de {tipo}" if tipo else "de esta zona"
+            txt = (f"Todavía no tengo registrado en la base si los lugares {que}{donde} tienen ese dato ({attr['titulo']}): "
+                   "está sin verificar, y prefiero no inventarlo. Lo mejor es confirmarlo con el lugar por teléfono o WhatsApp. "
+                   "Puedo mostrarte las opciones sin ese filtro si quieres. 🌊")
+        else:
+            txt = (f"De los {con_dato} lugares{donde}" + (f" (tipo: {tipo})" if tipo else "") + f" que tienen ese dato registrado, ninguno figura como «{attr['titulo']}». "
+                   "Los demás están sin verificar. Puedo mostrarte las opciones sin ese filtro si quieres. 🌊")
+        return {"respuesta": txt,
+                "contexto": {"canton": canton, "categoria": categoria, "consulta": "", "mostrados": 0, "total": 0}}
+    extra = "" if (tipo or canton) else "\n\nDime el cantón o el tipo de lugar (playas, restaurantes, hospedaje…) y lo afino."
+    intro = f"Estos lugares {attr['titulo']}{donde}" + (f" ({tipo})" if tipo else "") + f" — son {len(cumplen)} en total:\n\n"
+    resp, ctx_n, mostrados = armar_respuesta(cumplen, canton, categoria, offset=0, consulta="", intro_custom=intro)
+    ctx_n["atributo"] = attr["col"]
+    return {"respuesta": resp + extra, "contexto": ctx_n, "lugares": mostrados}
+
 
 def _responder_con_guia(request: PreguntaRequest, ip: str, historial: list):
     """Preguntas de rutas/itinerarios y de transporte: se responden con las guías curadas
@@ -847,6 +946,209 @@ def _responder_con_guia(request: PreguntaRequest, ip: str, historial: list):
     if any(c["fuente"] == "transporte" for c in a_mostrar):
         respuesta += "\n\n_Valores referenciales de noviembre de 2026; confírmalos antes de viajar._"
     return {"respuesta": respuesta, "contexto": {}}
+
+
+# ───────────────────────── Conocimiento: la plataforma, cultura, historia, gastronomía… ─────────────────────────
+UMBRAL_SITIO = 6.0          # puntaje mínimo para responder sin IA con un texto de la página
+
+def _responder_con_conocimiento(request: PreguntaRequest, ip: str, historial: list):
+    """Preguntas que no son 'búsqueda de un lugar': qué es Manabía, preguntas frecuentes, cultura,
+    historia, tradiciones, gastronomía, cantones, privacidad… Con Claude: responde con los textos de
+    la página + guías + lugares de la base como contexto verificado (y conocimiento general de Manabí,
+    señalado como tal). Sin Claude: devuelve el texto de la página que mejor responde."""
+    texto = corregir_typos(request.texto.strip())
+    if len(texto) < 4:
+        return None
+    texto_norm = normalizar(texto)
+    ctx_prev = request.contexto or {}
+    if ctx_prev.get("categoria_seguimiento") or es_continuacion(texto_norm):
+        return None
+    resp_fija, _ = verificar_saludo(texto_norm)
+    if resp_fija:
+        return None
+    info = conocimiento.pide_conocimiento(texto)
+    categoria, canton = interpretar_consulta(texto)
+    hay_cat = bool(categoria) and categoria != "GENERAL"
+    if hay_cat and not info:
+        return None                      # búsqueda de lugares: la resuelve la base de datos
+    candidatos = conocimiento.mejor_candidato_sitio(texto, 4)
+    mejor = candidatos[0][0] if candidatos else 0.0
+    cubre = bool(candidatos) and conocimiento.cobertura_sitio(texto, candidatos[0][1]) >= 0.99 and mejor >= 2.0
+    activo = claude_mana.claude_activo()
+    palabras = len(texto_norm.split())
+    if not info and not (activo and not hay_cat and not canton and palabras >= 3) and mejor < UMBRAL_SITIO * 1.6:
+        return None
+
+    sitio = [c for s, c in candidatos if s >= max(2.0, mejor * 0.45)][:3]
+    if re.search(r"contact|correo|escrib|whatsapp|mail", texto_norm) and "contacto_1" in conocimiento.SITIO_POR_ID \
+            and conocimiento.SITIO_POR_ID["contacto_1"] not in sitio:
+        sitio.append(conocimiento.SITIO_POR_ID["contacto_1"])
+    guias = []
+    g = conocimiento.buscar_guia(texto, k=2) if conocimiento.intencion_guia(texto) else []
+    if g and g[0][0] >= UMBRAL_GUIA:
+        guias = [c for _, c in g][:2]
+    try:
+        lugares = buscar_lugares(consulta=texto, canton=canton, categoria=categoria if hay_cat else "")[:6]
+    except Exception:
+        lugares = []
+
+    if activo:
+        d = claude_mana.consultar_conocimiento(texto, historial, sitio, guias, lugares, ip)
+        if d:
+            if d["estado"] == "fuera_de_zona":
+                return respuesta_sin_info("", fuera_de_zona=True)
+            if d["estado"] == "sin_info" or not d["texto"]:
+                if not sitio or not (mejor >= UMBRAL_SITIO or cubre):
+                    return respuesta_sin_info(canton)
+            else:
+                cuerpo = d["texto"]
+                if d["origen"] == "general":
+                    cuerpo += "\n\n_Esto es información general sobre Manabí; no está en la base de datos verificada de Manabía._"
+                if d["lugares"]:
+                    elegidos = [lugares[i] for i in d["lugares"]]
+                    respuesta, ctx, mostrados = armar_respuesta(
+                        elegidos, canton, categoria if hay_cat else "", offset=0, consulta="",
+                        intro_custom=cuerpo + "\n\nTe dejo lugares de la base que puedes visitar:\n\n",
+                        pie_custom="\n\n¿Te ayudo con algo más?")
+                    ctx["mostrados"], ctx["total"] = 0, len(elegidos)
+                    return {"respuesta": respuesta, "contexto": ctx, "lugares": mostrados}
+                return {"respuesta": cuerpo, "contexto": {"ultimo_canton_mencionado": normalizar(canton)} if canton else {}}
+    # Sin Claude (o sin respuesta): texto de la página tal cual
+    if sitio and (mejor >= UMBRAL_SITIO or (info and cubre)):
+        c = sitio[0]
+        if c["tipo"] == "faq":
+            cuerpo = f"**{c['pregunta']}**\n{c['texto']}"
+        else:
+            cuerpo = (f"**{c['titulo']}**\n" if c["titulo"] else "") + conocimiento.bloque_relevante(texto, c)
+        cierre = "¿Quieres que te recomiende lugares para vivir esto? 🌊" if c["tipo"] == "cultura" else "¿Te ayudo con algo más? 🌊"
+        return {"respuesta": cuerpo + "\n\n" + cierre, "contexto": {}}
+    return None
+
+
+# ───────────────────────── Respuestas organizadas por tipo (subcategoría) ─────────────────────────
+_CONECTORES = {"de", "del", "y", "e", "en", "para", "con"}
+
+def _plural_tipo(nombre: str) -> str:
+    """'Hotel' -> 'Hoteles', 'Casa de Huéspedes' -> 'Casas de Huéspedes', 'Hostería' -> 'Hosterías'."""
+    palabras = (nombre or "").replace(",", " ,").split()
+    out, antes_de_conector = [], True
+    for w in palabras:
+        if w.lower() in _CONECTORES or w == ",":
+            antes_de_conector = False
+        if antes_de_conector and w.lower() not in _CONECTORES and not w.lower().endswith("s"):
+            w = w + ("es" if w[-1].lower() in "lrnzdj" else "s")
+        out.append(w)
+    return " ".join(out).replace(" ,", ",")
+
+def _por_tipo(resultados: list) -> list:
+    """[(Subcategoría, [lugares])] de mayor a menor cantidad, sin perder el orden interno."""
+    grupos = {}
+    for l in resultados:
+        grupos.setdefault((l.get("Subcategoría") or "Otros").strip() or "Otros", []).append(l)
+    orden = ["hotel", "hosteria", "hostal", "casa de huespedes", "lodge", "hacienda turistica", "resort", "refugio", "campamento turistico",
+             "restaurante", "cafeteria", "bar"]
+    def clave(kv):
+        n = normalizar(kv[0])
+        return (orden.index(n) if n in orden else 50, -len(kv[1]))
+    return sorted(grupos.items(), key=clave)
+
+def _linea_compacta(lugar: dict, indice: int) -> str:
+    nombre = escapar_markdown(lugar.get("Nombre", ""))
+    ubic = escapar_markdown(lugar.get("Parroquia", "") or lugar.get("Cantón", ""))
+    tel = lugar.get("Teléfono", "") or lugar.get("WhatsApp", "")
+    linea = f"• <span class='chat-lugar-link' data-idx='{indice}' style='cursor:pointer;text-decoration:underline;text-decoration-style:dotted;'>{nombre}</span>"
+    if ubic:
+        linea += f" — {ubic}"
+    if tel:
+        linea += f" · 📞 {escapar_markdown(tel)}"
+    return linea
+
+_NOMBRES_ZONA = {"sucre": "Bahía de Caráquez / Sucre", "san vicente": "San Vicente / Canoa", "bahia": "Bahía de Caráquez",
+                 "bahia de caraquez": "Bahía de Caráquez", "canoa": "Canoa", "charapoto": "Charapotó", "cojimies": "Cojimíes",
+                 "leonidas": "Leónidas Plaza", "pedernales": "Pedernales", "jama": "Jama", "chone": "Chone"}
+
+def _zona(canton: str) -> str:
+    return _NOMBRES_ZONA.get((canton or "").lower(), (canton or "").title())
+
+MAX_TIPOS_AMPLIA = 4      # tipos mostrados en una búsqueda amplia
+MAX_POR_TIPO = 3          # lugares por tipo en una búsqueda amplia
+
+def _organizar_por_tipo(request, resultado: dict, ip: str, historial: list):
+    """Reglas de Mana para búsquedas de varios lugares:
+    - Pregunta AMPLIA ("dónde hospedarme", "dónde comer"): se muestran todos los tipos que hay
+      (hoteles, hosterías...) cada uno con sus lugares.
+    - Pregunta ESPECÍFICA ("un hotel", "un bar"): solo ese tipo, y al final se ofrecen los otros.
+    El orden, los conteos y los datos salen de la base; Claude solo aporta frases cortas."""
+    resultados = resultado.get("_resultados")
+    if not resultados:
+        return None
+    canton_u, categoria_u, consulta_u = resultado.get("_filtros", ("", "", ""))
+    if not categoria_u or categoria_u == "GENERAL":
+        return None
+    es_especifica = categoria_u in SUBCATEGORIAS_ESPECIFICAS.values()
+    tipos = _por_tipo(resultados)
+
+    if es_especifica:
+        categoria_padre = resultados[0].get("Categoría", "")
+        hermanos = buscar_por_grupo_categorias([categoria_padre], canton_u) if categoria_padre else []
+        propio = normalizar(categoria_u)
+        otros = [(t, ls) for t, ls in _por_tipo(hermanos) if normalizar(t) != propio]
+        if not otros and len(resultados) <= 5:
+            return None   # no hay nada que ofrecer: respuesta normal
+        modo = "especifico"
+        grupos_ia = [{"clave": "G1", "tipo": _plural_tipo(categoria_u), "n": len(resultados), "ejemplos": resultados[:3]}] + \
+                    [{"clave": f"G{i+2}", "tipo": _plural_tipo(t), "n": len(ls), "ejemplos": ls[:2]} for i, (t, ls) in enumerate(otros[:4])]
+    else:
+        if len(tipos) < 2:
+            return None   # un solo tipo: respuesta normal
+        modo = "amplio"
+        otros = []
+        grupos_ia = [{"clave": f"G{i+1}", "tipo": _plural_tipo(t), "n": len(ls), "ejemplos": ls[:3]} for i, (t, ls) in enumerate(tipos[:MAX_TIPOS_AMPLIA])]
+
+    zona = _zona(canton_u)
+    ia = claude_mana.consultar_agrupado(request.texto.strip(), historial, grupos_ia, modo, zona, ip) if claude_mana.claude_activo() else None
+    if ia and ia["estado"] == "fuera_de_zona" and not canton_u:
+        return respuesta_sin_info("", fuera_de_zona=True)
+    ia = ia if (ia and ia["estado"] == "ok") else {"intro": "", "grupos": {}, "cierre": ""}
+
+    # ── Pregunta específica: tarjetas completas del tipo pedido + oferta de los demás tipos
+    if es_especifica:
+        lista_otros = ", ".join(f"**{_plural_tipo(t)}** ({len(ls)})" for t, ls in otros[:5])
+        intro = (ia["intro"] + "\n\n") if ia["intro"] else None
+        cierre = ia["cierre"] or "Si quieres ver otras opciones, dime cuál te interesa."
+        if otros:
+            pie_extra = f"\n\nTambién tengo: {lista_otros}. {cierre}"
+        else:
+            pie_extra = "\n\n" + cierre
+        respuesta, ctx, mostrados = armar_respuesta(resultados, canton_u, categoria_u, offset=0, consulta=consulta_u, intro_custom=intro)
+        hay_mas = len(resultados) > 5
+        if hay_mas:
+            respuesta = respuesta.rsplit("\n\n_...y", 1)[0] + f"\n\n_...y {len(resultados)-5} más de este tipo; di «más» para verlos._" + pie_extra
+        else:
+            respuesta = respuesta.rsplit("\n\n¿Te ayudo con algo más?", 1)[0] + pie_extra
+        return {"respuesta": respuesta, "contexto": ctx, "lugares": mostrados}
+
+    # ── Pregunta amplia: todos los tipos, cada uno con sus lugares
+    total = len(resultados)
+    nombre_cat = categoria_u.split(",")[0].strip().lower()
+    intro = ia["intro"] or (f"En {zona} encontré {total} opciones de {nombre_cat}:" if zona else f"Encontré {total} opciones de {nombre_cat} en el Norte de Manabí:")
+    bloques, mostrados, idx = [], [], 0
+    for i, (tipo, lugares) in enumerate(tipos[:MAX_TIPOS_AMPLIA]):
+        frase = ia["grupos"].get(f"G{i+1}", "")
+        cab = f"**{_plural_tipo(tipo)}** ({len(lugares)})" + (f" — {frase}" if frase else "")
+        lineas = []
+        for l in lugares[:MAX_POR_TIPO]:
+            lineas.append(_linea_compacta(l, idx)); mostrados.append(l); idx += 1
+        if len(lugares) > MAX_POR_TIPO:
+            lineas.append(f"_...y {len(lugares) - MAX_POR_TIPO} más; pídeme «{_plural_tipo(tipo).lower()} en {zona or 'la zona'}»_")
+        bloques.append(cab + "\n" + "\n".join(lineas))
+    restantes = tipos[MAX_TIPOS_AMPLIA:]
+    cierre = ia["cierre"] or "Dime qué tipo te interesa y te doy más detalles."
+    if restantes:
+        cierre = f"También hay: {', '.join(f'{_plural_tipo(t).lower()} ({len(ls)})' for t, ls in restantes)}. " + cierre
+    respuesta = intro + "\n\n" + "\n\n".join(bloques) + "\n\n" + cierre
+    ctx = {"canton": canton_u, "categoria": categoria_u, "consulta": consulta_u, "mostrados": total, "total": total}
+    return {"respuesta": respuesta, "contexto": ctx, "lugares": mostrados}
 
 
 def _refinar_con_claude(request: PreguntaRequest, resultado: dict, ip: str, historial: list) -> dict:
@@ -935,8 +1237,14 @@ def _chat_mana_interno(request: PreguntaRequest):
             canton = contexto_previo.get("canton", "")
             categoria = contexto_previo.get("categoria", "")
             consulta = contexto_previo.get("consulta", "")
-            resultados = buscar_lugares(consulta=consulta, canton=canton, categoria=categoria)
+            if contexto_previo.get("atributo"):
+                attr = next((a for a in ATRIBUTOS if a["col"] == contexto_previo["atributo"]), None)
+                resultados = [l for l in _pool_busqueda(categoria, canton) if attr and _cumple_atributo(l, attr)]
+            else:
+                resultados = buscar_lugares(consulta=consulta, canton=canton, categoria=categoria)
             respuesta, nuevo_contexto, lugares_mostrados = armar_respuesta(resultados, canton, categoria, offset=mostrados_previo, consulta=consulta)
+            if contexto_previo.get("atributo"):
+                nuevo_contexto["atributo"] = contexto_previo["atributo"]
             return {"respuesta": respuesta, "contexto": nuevo_contexto, "lugares": lugares_mostrados}
         else:
             # No hay contexto pendiente claro -> pedir que aclare, en vez de perderse
