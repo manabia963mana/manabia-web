@@ -331,7 +331,7 @@ _RE_INFO = re.compile(
     r"cuentame|hablame|explicame|cuenta|curiosidad(es)?|sabias|dato(s)? curioso(s)?|por que|como se (hace|prepara|baila|dice|llama|celebra)|"
     r"tradicion(es)?|costumbre(s)?|cultura(l|s)?|leyenda(s)?|mito(s)?|montubi[oa]s?|montuvi[oa]s?|ancestral(es)?|arqueolog\w*|amorfino(s)?|"
     r"gente|idioma|dialecto|artesania(s)?|fiesta(s)? tradicional|plato(s)? tipico(s)?|comida tipica|de que trata|como funciona|"
-    r"es gratis|gratis|gratuito|privacidad|cookies|terminos|condiciones|registrar(me)?|mi negocio|mi hotel|mi restaurante|anunciar|aliado(s)?|contactar|contacto|correo|quienes somos)\b")
+    r"ropa|llevar|llevo|empacar|maleta|clima|temperatura|hace frio|hace calor|mejor epoca|cuando ir|cuando viajar|temporada|llueve|lluvia|seguro para|es seguro|seguridad|peligros[oa]|vale la pena|mosquitos?|repelente|bloqueador|vacunas?|propina|moneda|dolares|oleaje|marea|nadar|diferencia entre|que lleva|cuantos dias|presupuesto|manta|montecristi|portoviejo|esmeraldas|guayaquil|es gratis|gratis|gratuito|privacidad|cookies|terminos|condiciones|registrar(me)?|mi negocio|mi hotel|mi restaurante|anunciar|aliado(s)?|contactar|contacto|correo|quienes somos)\b")
 
 def pide_conocimiento(texto):
     return bool(_RE_INFO.search(normalizar(texto)))
