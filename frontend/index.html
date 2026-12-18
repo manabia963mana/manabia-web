@@ -2096,6 +2096,8 @@ function inicializarMapaBase(){
 }
 let geocoder=null;
 const geocodeCache={};
+try{ const g=JSON.parse(localStorage.getItem('mb_geo_v1')||'{}'); Object.keys(g).forEach(k=>{ geocodeCache[k]=g[k]; }); }catch(e){}
+function guardarGeoCache(){ try{ const o={}; Object.keys(geocodeCache).forEach(k=>{ if(geocodeCache[k]) o[k]=geocodeCache[k]; }); localStorage.setItem('mb_geo_v1',JSON.stringify(o)); }catch(e){} }
 
 function geocodeDireccion(query){
   if(geocodeCache.hasOwnProperty(query)) return Promise.resolve(geocodeCache[query]);
@@ -2165,6 +2167,7 @@ async function cargarMapa(){
   const params=new URLSearchParams();
   if(canton)params.append('canton',canton);
   if(categoria)params.append('categoria',categoria);
+  params.append('todos','1');
 
   try{
     const res=await fetch(BACKEND+'/lugares?'+params,{signal:AbortSignal.timeout(90000)});
@@ -2184,8 +2187,8 @@ async function cargarMapa(){
     let aprox=0;
     mapaEstado(conCoords.length+' lugares en el mapa'+(sinCoords.length?' · ubicando '+sinCoords.length+' más por dirección…':''));
 
-    // Sin coordenadas verificadas: se ubican por dirección (máx. 60, 4 a la vez)
-    const cola=sinCoords.slice(0,60);
+    // Sin coordenadas verificadas: se ubican por dirección (4 a la vez; lo ya ubicado se guarda en el navegador)
+    const cola=sinCoords.slice(0,320);
     async function trabajador(){
       while(cola.length && miSolicitud===mapaSolicitud){
         const l=cola.shift();
@@ -2198,6 +2201,7 @@ async function cargarMapa(){
       }
     }
     await Promise.all([trabajador(),trabajador(),trabajador(),trabajador()]);
+    guardarGeoCache();
     if(miSolicitud!==mapaSolicitud) return;
     if(mapaMarcadores.length) mapaInstancia.fitBounds(bounds);
     mapaEstado(mapaMarcadores.length+' lugares en el mapa'+(aprox?' ('+aprox+' con ubicación aproximada, en naranja)':'')
