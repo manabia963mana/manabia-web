@@ -73,7 +73,7 @@ PALABRAS_CONOCIDAS = {
 }
 
 # Nombres propios o palabras reales que el corrector NO debe tocar ("Iche" se volvía "ceviche").
-PALABRAS_PROTEGIDAS = {"iche", "mana", "manabia", "viche", "fuegos", "tonga", "corviche", "chame", "tasaste", "cojimies", "muchacho", "segua", "quito", "bus", "buses", "guayaquil", "manta", "cuenca", "portoviejo", "taxi", "taxis", "vuelo", "vuelos", "avion", "carro", "auto", "peaje", "gasolina", "tricimoto", "tricimotos", "pasaje", "pasajes", "ruta", "rutas", "dias", "dia", "semana", "feriado", "ninos", "hijos", "pareja", "familia", "padres", "mayores", "precio", "precios", "cuesta", "horario", "horarios", "entrada", "abre", "cierra", "santo", "domingo", "carmen", "concordia", "tosagua", "canoa", "jama"}
+PALABRAS_PROTEGIDAS = {"hostal", "hostales", "hosteria", "hosterias", "francia", "iche", "mana", "manabia", "viche", "fuegos", "tonga", "corviche", "chame", "tasaste", "cojimies", "muchacho", "segua", "quito", "bus", "buses", "guayaquil", "manta", "cuenca", "portoviejo", "taxi", "taxis", "vuelo", "vuelos", "avion", "carro", "auto", "peaje", "gasolina", "tricimoto", "tricimotos", "pasaje", "pasajes", "ruta", "rutas", "dias", "dia", "semana", "feriado", "ninos", "hijos", "pareja", "familia", "padres", "mayores", "precio", "precios", "cuesta", "horario", "horarios", "entrada", "abre", "cierra", "santo", "domingo", "carmen", "concordia", "tosagua", "canoa", "jama"}
 
 def corregir_typos(texto: str) -> str:
     """Corrige errores de tipeo leves (1-2 letras de diferencia) comparando cada
@@ -92,8 +92,10 @@ def corregir_typos(texto: str) -> str:
         base = palabra.strip(".,;:!?¡¿")
         base_norm = normalizar(base)
         if len(base) >= 3 and base_norm not in STOPWORDS_CORTAS and base_norm not in PALABRAS_PROTEGIDAS:
-            coincidencia = difflib.get_close_matches(base_norm, PALABRAS_CONOCIDAS, n=1, cutoff=0.7)
-            if coincidencia and coincidencia[0] != base_norm:
+            coincidencia = difflib.get_close_matches(base_norm, PALABRAS_CONOCIDAS, n=1, cutoff=0.8)
+            # Más estricto: misma letra inicial y largo parecido ("francia" ya no se vuelve "gracias",
+            # "hostal" no se vuelve "hotel"); los errores típicos de tecleo siguen corrigiéndose.
+            if coincidencia and coincidencia[0] != base_norm and coincidencia[0][0] == base_norm[0] and abs(len(coincidencia[0]) - len(base_norm)) <= 2:
                 corregidas.append(coincidencia[0])
                 continue
         corregidas.append(palabra)
@@ -481,9 +483,9 @@ def buscar_lugares(consulta: str = "", canton: str = "", categoria: str = "", ta
     col_pago = encontrar_columna(df, ["Métodos de pago", "Metodos de pago"])
     col_idiomas = encontrar_columna(df, ["Idiomas"])
     col_servicios = encontrar_columna(df, ["Servicios"])
-    col_pet = encontrar_columna(df, ["Pet Friendly"])
+    col_pet = encontrar_columna(df, ["Admite mascotas", "Pet Friendly", "Pet friendly", "Mascotas"])
     col_wifi = encontrar_columna(df, ["WiFi", "Wifi"])
-    col_parking = encontrar_columna(df, ["Parking"])
+    col_parking = encontrar_columna(df, ["Estacionamiento", "Parking", "Parqueadero"])
     col_accesibilidad = encontrar_columna(df, ["Accesibilidad"])
     col_nivel = encontrar_columna(df, ["Nivel turístico", "Nivel turistico"])
     col_publico = encontrar_columna(df, ["Público objetivo", "Publico objetivo"])
@@ -717,9 +719,9 @@ def buscar_eventos(canton: str = "", categoria: str = ""):
     col_idiomas = encontrar_columna(df, ["Idiomas"])
     col_servicios = encontrar_columna(df, ["Servicios"])
     col_tags = encontrar_columna(df, ["Tags", "Tags IA"])
-    col_pet = encontrar_columna(df, ["Pet Friendly"])
+    col_pet = encontrar_columna(df, ["Admite mascotas", "Pet Friendly", "Pet friendly", "Mascotas"])
     col_wifi = encontrar_columna(df, ["WiFi", "Wifi"])
-    col_parking = encontrar_columna(df, ["Parking"])
+    col_parking = encontrar_columna(df, ["Estacionamiento", "Parking", "Parqueadero"])
     col_accesibilidad = encontrar_columna(df, ["Accesibilidad"])
     col_palabras_clave = encontrar_columna(df, ["Palabras Clave"])
     col_pub_priv = encontrar_columna(df, ["Público / Privado", "Publico / Privado"])
@@ -824,10 +826,8 @@ SUBCATEGORIAS_ESPECIFICAS = {
     "cafeteria": "Cafetería",
     "restaurante": "Restaurante",
     # Alojamiento
-    # "hotel" NO se mapea aquí a propósito -- a diferencia de bar/cafetería
-    # (que la gente sí distingue claramente), "hotel" en el habla común incluye
-    # hosterías, lodges, resorts, etc. Se deja que vaya a la categoría amplia
-    # "Alojamiento" en PALABRAS_CLAVE en vez de la subcategoría estrecha "Hotel".
+    # "hotel" pide solo Hoteles; Mana avisa al final que también hay hosterías, casas de huéspedes, etc.
+    "hotel": "Hotel",
     "hosteria": "Hostería",
     "casa de huespedes": "Casa de Huéspedes",
     "hacienda turistica": "Hacienda Turística",
