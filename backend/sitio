@@ -1,0 +1,748 @@
+{
+ "faq": {
+  "titulo": "Preguntas frecuentes",
+  "tipo": "faq",
+  "items": [
+   {
+    "q": "¿Qué es Manabía?",
+    "a": "Manabía es la plataforma inteligente del Norte de Manabí. Reúne en un solo lugar información sobre playas, naturaleza, gastronomía, cultura, eventos, rutas y experiencias para ayudarte a descubrir la región de forma sencilla y personalizada."
+   },
+   {
+    "q": "¿Qué es Mana?",
+    "a": "Mana es el asistente inteligente de Manabía. Puedes conversar con ella para recibir recomendaciones, organizar un viaje, descubrir lugares de interés y resolver tus dudas sobre el Norte de Manabí."
+   },
+   {
+    "q": "¿Cómo funciona Mana?",
+    "a": "Solo escribe o habla con Mana como lo harías con una persona. Por ejemplo: ¿Dónde puedo comer un buen ceviche?, ¿Qué puedo hacer este fin de semana?, ¿Cuál es la mejor playa para ir con niños?, ¿Dónde puedo ver ballenas? Mana analizará tu consulta y te ofrecerá recomendaciones personalizadas."
+   },
+   {
+    "q": "¿Cuánto cuesta utilizar Manabía?",
+    "a": "El acceso a la plataforma y las consultas a Mana son completamente gratuitos."
+   },
+   {
+    "q": "¿Necesito registrarme?",
+    "a": "No. Puedes utilizar la mayor parte de Manabía sin crear una cuenta. En el futuro existirán funciones adicionales para usuarios registrados."
+   },
+   {
+    "q": "¿Qué lugares puedo descubrir en Manabía?",
+    "a": "Actualmente encontrarás información sobre los cinco cantones del Norte de Manabí: Pedernales, Jama, San Vicente, Sucre (Bahía de Caráquez) y Chone."
+   },
+   {
+    "q": "¿Cómo encuentro lugares para visitar?",
+    "a": "Puedes hacerlo de tres maneras: conversando con Mana, explorando el mapa interactivo, o navegando por categorías como playas, gastronomía, naturaleza, cultura y eventos."
+   },
+   {
+    "q": "¿Qué información puedo encontrar?",
+    "a": "Playas, restaurantes, hoteles, cafeterías, museos, iglesias, miradores, senderos, reservas naturales, deportes, eventos, ferias, fiestas tradicionales y servicios turísticos."
+   },
+   {
+    "q": "¿Qué es el Mapa Interactivo?",
+    "a": "Es una herramienta que permite localizar fácilmente playas, restaurantes, hoteles, atractivos turísticos, eventos y otros lugares de interés."
+   },
+   {
+    "q": "¿Qué es el Calendario de Eventos?",
+    "a": "Es una agenda permanentemente actualizada donde encontrarás festivales, actividades culturales, eventos deportivos, ferias gastronómicas y celebraciones del Norte de Manabí."
+   },
+   {
+    "q": "¿Las recomendaciones de Mana son personalizadas?",
+    "a": "Sí. Mana adapta sus sugerencias según tu consulta: viajes en pareja, familias, aventura, naturaleza, gastronomía, presupuesto o tiempo disponible."
+   },
+   {
+    "q": "¿Cómo puede aparecer mi negocio en Manabía?",
+    "a": "Puedes solicitar la incorporación de tu establecimiento mediante nuestro formulario de contacto. Hoteles, restaurantes, cafeterías, operadores turísticos, artesanos, museos y otros emprendimientos son bienvenidos."
+   },
+   {
+    "q": "¿Existen perfiles destacados?",
+    "a": "Sí. Manabía contará con perfiles Premium para empresas que deseen mejorar su presencia, mostrar más fotografías, incluir promociones y acceder a herramientas adicionales."
+   },
+   {
+    "q": "¿Puedo publicar un evento?",
+    "a": "Sí. Instituciones públicas, organizaciones, empresas y gestores culturales podrán solicitar la publicación de eventos en el calendario oficial."
+   },
+   {
+    "q": "¿Cómo se financia Manabía?",
+    "a": "La plataforma se sostiene mediante servicios Premium para empresas, campañas promocionales, alianzas institucionales y otros servicios especializados, manteniendo siempre una experiencia clara y transparente para el usuario."
+   },
+   {
+    "q": "¿Las recomendaciones patrocinadas estarán identificadas?",
+    "a": "Sí. Cuando un contenido sea patrocinado aparecerá claramente identificado. Mana prioriza siempre la utilidad y la relevancia para el usuario."
+   },
+   {
+    "q": "¿De dónde proviene la información?",
+    "a": "Trabajamos con fuentes oficiales, instituciones locales, organizaciones, empresas y colaboradores del territorio. Toda la información es revisada y actualizada periódicamente."
+   },
+   {
+    "q": "¿Con qué frecuencia se actualiza?",
+    "a": "La plataforma se encuentra en actualización permanente. Los eventos, horarios y servicios se revisan continuamente para ofrecer información lo más precisa posible."
+   },
+   {
+    "q": "Encontré un dato incorrecto. ¿Cómo lo reporto?",
+    "a": "Puedes utilizar nuestro formulario de contacto para notificarnos cualquier error. Revisaremos la información y la corregiremos en el menor tiempo posible."
+   },
+   {
+    "q": "¿Cómo protege Manabía mi información?",
+    "a": "Respetamos tu privacidad. Los datos personales se utilizan únicamente para mejorar tu experiencia y se gestionan conforme a nuestra Política de Privacidad."
+   },
+   {
+    "q": "¿Puedo utilizar Manabía desde el teléfono móvil?",
+    "a": "Sí. La plataforma está diseñada para funcionar correctamente en computadoras, tabletas y teléfonos móviles."
+   },
+   {
+    "q": "¿Cómo puedo contactar al equipo de Manabía?",
+    "a": "Mediante formulario de contacto, WhatsApp, correo electrónico o redes sociales oficiales. Estaremos encantados de ayudarte."
+   }
+  ]
+ },
+ "quienes-somos": {
+  "titulo": "Quiénes somos",
+  "tipo": "plataforma",
+  "secciones": [
+   {
+    "t": "",
+    "x": "El Norte de Manabí posee uno de los territorios con mayor riqueza natural, cultural y gastronómica del Ecuador. Sin embargo, esa riqueza continúa fragmentada, poco visible y escasamente articulada.\nManabía nace para resolver ese problema: la Plataforma Inteligente para el Desarrollo Territorial del Norte de Manabí, basada en Inteligencia Artificial, Datos Abiertos y conocimiento local.\nManabía es la plataforma inteligente del Norte de Manabí. Conectamos personas, lugares y experiencias para ayudarte a descubrir, disfrutar y valorar nuestra región mediante inteligencia artificial y conocimiento local."
+   }
+  ]
+ },
+ "para-negocios": {
+  "titulo": "Negocios y Patrocinios",
+  "tipo": "plataforma",
+  "secciones": [
+   {
+    "t": "Registra tu negocio",
+    "x": "¿Tienes un negocio, espacio cultural, deportivo, ambiental o religioso en el Norte de Manabí? Súmate a Manabía escribiéndonos a manabia963@gmail.com."
+   },
+   {
+    "t": "Patrocinios y espacios destacados",
+    "x": "Ofrecemos acuerdos de patrocinio y espacios destacados dentro de Manabía para negocios, marcas e instituciones que deseen dar mayor visibilidad a sus servicios, eventos o iniciativas. Para conocer nuestras opciones de patrocinio y posicionamiento, escríbenos a manabia963@gmail.com."
+   }
+  ]
+ },
+ "aliados": {
+  "titulo": "Aliados",
+  "tipo": "plataforma",
+  "secciones": [
+   {
+    "t": "",
+    "x": "Manabía trabaja de la mano con instituciones públicas, municipios, universidades, organizaciones y empresas del Norte de Manabí para construir una infraestructura digital compartida.\nSi representas una institución u organización y quieres formar parte de esta red, o quieres promocionar tu marca dentro de la plataforma, escríbenos a manabia963@gmail.com y conversamos sobre las opciones disponibles."
+   }
+  ]
+ },
+ "contacto": {
+  "titulo": "Contáctanos",
+  "tipo": "plataforma",
+  "secciones": [
+   {
+    "t": "",
+    "x": "¿Tienes preguntas, sugerencias o quieres reportar información desactualizada? Escríbenos a manabia963@gmail.com o por WhatsApp.\nEl formulario en línea está en camino. Mientras tanto, escríbenos directo:\n✉️ manabia963@gmail.com\n© 2026 Manabia.org — Una iniciativa para impulsar el turismo como motor de desarrollo territorial del Norte de Manabí."
+   }
+  ]
+ },
+ "terminos": {
+  "titulo": "Términos y Condiciones",
+  "tipo": "legal",
+  "secciones": [
+   {
+    "t": "",
+    "x": "Última actualización: julio de 2026\nBienvenido a Manabía, la plataforma digital de promoción turística del Norte de Manabí (cantones de Pedernales, Jama, San Vicente, Sucre y Chone). Al acceder y utilizar este sitio web, incluido nuestro asistente virtual Mana, aceptas los siguientes términos y condiciones. Si no estás de acuerdo con ellos, te pedimos no utilizar la plataforma."
+   },
+   {
+    "t": "Aceptación",
+    "x": "Al acceder y utilizar Manabia.org, el usuario acepta estos Términos y Condiciones. Si no está de acuerdo con ellos, deberá abstenerse de utilizar el sitio."
+   },
+   {
+    "t": "Objeto de la plataforma",
+    "x": "Manabía es un espacio informativo y promocional que reúne contenido sobre atractivos turísticos, servicios, eventos y cultura del Norte de Manabí, con el fin de apoyar el desarrollo territorial y la difusión del destino. No somos una agencia de viajes ni operador turístico, y no gestionamos reservas ni pagos directamente a través del sitio."
+   },
+   {
+    "t": "Uso permitido",
+    "x": "El contenido de este sitio puede consultarse libremente con fines informativos y personales. Queda prohibido reproducir, distribuir o modificar los contenidos con fines comerciales sin autorización previa, así como usar la plataforma para actividades ilícitas, fraudulentas o que afecten a terceros."
+   },
+   {
+    "t": "Asistente virtual Mana",
+    "x": "Mana es un asistente conversacional basado en inteligencia artificial que ofrece información orientativa sobre el destino (atractivos, servicios, rutas, eventos, entre otros). Sus respuestas pueden contener imprecisiones o quedar desactualizadas y no deben interpretarse como asesoría profesional, oficial o vinculante. Te recomendamos confirmar horarios, precios, disponibilidad y condiciones directamente con los establecimientos o prestadores de servicios antes de tomar decisiones."
+   },
+   {
+    "t": "Exactitud de la información",
+    "x": "Procuramos mantener la información actualizada y verificada, pero no garantizamos su exactitud absoluta en todo momento, ya que depende de datos proporcionados por terceros (negocios locales, entidades públicas, comunidad) que pueden cambiar sin previo aviso."
+   },
+   {
+    "t": "Enlaces a terceros",
+    "x": "El sitio puede incluir enlaces a páginas, redes sociales o servicios de terceros (por ejemplo, WhatsApp Business, Instagram, u operadores locales). No somos responsables del contenido, políticas o prácticas de esos sitios externos."
+   },
+   {
+    "t": "Propiedad intelectual",
+    "x": "Los textos, imágenes, marca \"Manabía\", \"Manabia.org\" y el nombre \"Mana\" y demás elementos gráficos de la plataforma, así como estructura, bases de datos, imágenes propias y software desarrollado para la plataforma, son propiedad de sus titulares o se usan con la debida autorización. Su uso no autorizado está prohibido. Los contenidos pertenecientes a terceros mantienen los derechos de sus respectivos propietarios."
+   },
+   {
+    "t": "Limitación de responsabilidad",
+    "x": "Manabía no se hace responsable por daños, pérdidas o inconvenientes derivados del uso de la información publicada, de decisiones de viaje tomadas con base en ella, o de la interacción con terceros contactados a través de la plataforma."
+   },
+   {
+    "t": "Disponibilidad del servicio",
+    "x": "Nos esforzamos por mantener la plataforma disponible permanentemente. No obstante, podremos suspender temporalmente el servicio por mantenimiento, mejoras técnicas o causas ajenas a nuestro control."
+   },
+   {
+    "t": "Modificaciones",
+    "x": "Estos términos pueden actualizarse periódicamente para reflejar cambios en la plataforma o en la normativa aplicable. La versión vigente será siempre la publicada en este sitio."
+   },
+   {
+    "t": "Legislación aplicable",
+    "x": "Estos términos se rigen por las leyes de la República del Ecuador. Cuando sea posible, cualquier controversia será resuelta inicialmente mediante mecanismos de diálogo y solución amistosa entre las partes."
+   },
+   {
+    "t": "Contacto",
+    "x": "Para cualquier consulta relacionada con estos Términos y Condiciones, el usuario podrá utilizar el formulario oficial de contacto disponible en manabia.org."
+   }
+  ]
+ },
+ "privacidad": {
+  "titulo": "Política de Privacidad",
+  "tipo": "legal",
+  "secciones": [
+   {
+    "t": "",
+    "x": "Última actualización: julio de 2026\nEn Manabía respetamos tu privacidad y tratamos tus datos personales conforme a la Ley Orgánica de Protección de Datos Personales (LOPDP) del Ecuador."
+   },
+   {
+    "t": "Datos que recopilamos",
+    "x": "Podemos recopilar: (a) datos de navegación (páginas visitadas, dispositivo, ubicación aproximada) mediante cookies y herramientas analíticas; (b) datos que nos proporcionas voluntariamente a través de formularios de contacto, suscripción o interacción con Mana (nombre, correo, número de WhatsApp, mensajes enviados); (c) preferencias de viaje que compartas con el asistente para personalizar sus recomendaciones."
+   },
+   {
+    "t": "Finalidad del tratamiento",
+    "x": "Usamos estos datos para: operar y mejorar la plataforma; responder consultas; personalizar recomendaciones turísticas; enviar información sobre eventos o novedades (solo si lo autorizas); y elaborar estadísticas agregadas y anónimas para fines de planificación territorial."
+   },
+   {
+    "t": "Base legal",
+    "x": "El tratamiento se basa en tu consentimiento al usar la plataforma, en la ejecución de la relación que estableces al contactarnos, y en nuestro interés legítimo de mejorar el servicio, siempre respetando tus derechos."
+   },
+   {
+    "t": "Conservación y terceros",
+    "x": "No vendemos tus datos personales. Podemos compartir información con proveedores tecnológicos que nos ayudan a operar el sitio (hosting, mensajería, analítica) bajo obligaciones de confidencialidad, o cuando lo exija la ley. Conservamos los datos solo el tiempo necesario para cumplir las finalidades descritas."
+   },
+   {
+    "t": "Inteligencia Artificial",
+    "x": "Manabía utiliza herramientas de Inteligencia Artificial para responder consultas y facilitar recomendaciones. Las respuestas son generadas automáticamente y, aunque procuramos mantener la mayor precisión posible, pueden contener errores u omisiones. Las recomendaciones no sustituyen información oficial ni asesoramiento profesional."
+   },
+   {
+    "t": "Tus derechos",
+    "x": "Conforme a la LOPDP, puedes ejercer en cualquier momento tus derechos de acceso, rectificación, actualización, eliminación, oposición y portabilidad de tus datos, escribiendo a manabia963@gmail.com."
+   },
+   {
+    "t": "Cookies",
+    "x": "Usamos cookies propias y de terceros para el funcionamiento básico del sitio y para analizar el uso de la plataforma. Puedes gestionar o desactivar las cookies desde la configuración de tu navegador."
+   },
+   {
+    "t": "Menores de edad",
+    "x": "La plataforma no está dirigida a recopilar intencionalmente datos personales de menores de edad sin el consentimiento de sus padres o tutores."
+   },
+   {
+    "t": "Seguridad",
+    "x": "Aplicamos medidas técnicas y organizativas razonables para proteger tus datos frente a accesos no autorizados, pérdida o alteración."
+   },
+   {
+    "t": "Enlaces externos",
+    "x": "Nuestro sitio puede contener enlaces hacia páginas de terceros. No somos responsables de sus contenidos ni de sus políticas de privacidad."
+   },
+   {
+    "t": "Cambios a esta política",
+    "x": "Podemos actualizar esta política para reflejar cambios legales, técnicos u operativos. Te recomendamos revisarla periódicamente."
+   },
+   {
+    "t": "Contacto",
+    "x": "Para ejercer tus derechos o resolver dudas sobre el tratamiento de tus datos, escríbenos a manabia963@gmail.com."
+   }
+  ]
+ },
+ "cookies": {
+  "titulo": "Política de Cookies",
+  "tipo": "legal",
+  "secciones": [
+   {
+    "t": "",
+    "x": "Última actualización: julio de 2026\nEn Manabía utilizamos cookies y tecnologías similares para que la plataforma funcione correctamente, entender cómo se usa el sitio y mejorar tu experiencia al explorar el Norte de Manabí (Pedernales, Jama, San Vicente, Sucre y Chone), incluida tu interacción con nuestro asistente virtual Mana."
+   },
+   {
+    "t": "1. ¿Qué son las cookies?",
+    "x": "Las cookies son pequeños archivos de texto que se almacenan en tu navegador o dispositivo cuando visitas un sitio web. Nos permiten recordar tus preferencias, reconocer visitas recurrentes y analizar el uso general de la plataforma."
+   },
+   {
+    "t": "2. Tipos de cookies que utilizamos",
+    "x": "Cookies necesarias: indispensables para que el sitio funcione (navegación básica, seguridad, recordar configuraciones de idioma o accesibilidad). No pueden desactivarse sin afectar el funcionamiento del sitio.\nCookies analíticas: nos ayudan a entender cómo los visitantes usan Manabía (páginas más visitadas, tiempo de permanencia, origen del tráfico), de forma agregada y anónima, para mejorar contenidos y la experiencia del destino.\nCookies de funcionalidad: recuerdan tus preferencias de navegación (por ejemplo, cantón de interés, idioma o interacciones previas con Mana) para ofrecerte una experiencia más personalizada.\nCookies de terceros: algunos servicios integrados en el sitio (como mapas, redes sociales o herramientas de analítica) pueden instalar sus propias cookies conforme a sus propias políticas de privacidad."
+   },
+   {
+    "t": "3. Cookies y el asistente Mana",
+    "x": "Al interactuar con Mana, podemos usar cookies o almacenamiento local para mantener el contexto de la conversación durante tu sesión (por ejemplo, recordar qué cantón o tipo de atractivo estabas consultando). Esta información se usa únicamente para mejorar la continuidad de la conversación y no se comparte con fines publicitarios."
+   },
+   {
+    "t": "4. Gestión de cookies",
+    "x": "Puedes aceptar, rechazar o eliminar las cookies en cualquier momento desde la configuración de tu navegador. Ten en cuenta que desactivar ciertas cookies puede afectar el funcionamiento de algunas secciones del sitio, incluida la personalización de Mana. Además, en tu primera visita a Manabía te mostraremos un aviso de cookies donde podrás elegir qué categorías (analíticas y de funcionalidad) deseas aceptar; las cookies necesarias no requieren consentimiento por ser esenciales para el funcionamiento del sitio."
+   },
+   {
+    "t": "5. Conservación",
+    "x": "Las cookies permanecen en tu dispositivo por distintos períodos según su tipo: algunas se eliminan al cerrar el navegador (cookies de sesión) y otras permanecen por más tiempo para recordar tus preferencias (cookies persistentes), hasta que las elimines manualmente o caduquen."
+   },
+   {
+    "t": "6. Cambios a esta política",
+    "x": "Podemos actualizar esta Política de Cookies para reflejar cambios en la plataforma, en las herramientas que utilizamos o en la normativa aplicable. Te recomendamos revisarla periódicamente."
+   },
+   {
+    "t": "7. Contacto",
+    "x": "Si tienes preguntas sobre esta Política de Cookies, puedes contactar con Manabía.org mediante el formulario de contacto disponible en la plataforma o a través del correo electrónico oficial que se publique en el sitio."
+   }
+  ]
+ },
+ "jama-coaque": {
+  "titulo": "Cultura Jama-Coaque",
+  "tipo": "cultura",
+  "secciones": [
+   {
+    "t": "",
+    "x": "350 a.C. — 1530 d.C.\nEl esplendor milenario de la cultura Jama-Coaque\nUbicada en una de las zonas geográficas más diversas y boscosas de la costa ecuatoriana, la cultura Jama-Coaque floreció entre los años 350 a.C. y 1530 d.C. Su territorio se extendió desde el cabo de San Francisco, en Esmeraldas, hasta Bahía de Caráquez, concentrándose en los valles de los ríos Jama y Coaque, y en los alrededores del sitio arqueológico de San Isidro."
+   },
+   {
+    "t": "Una sociedad jerarquizada y unida al cosmos",
+    "x": "Esta civilización se caracterizó por una compleja organización sociopolítica dominada por élites de carácter teocrático. Sus asentamientos funcionaban como pequeños centros urbanos con divisiones para funciones ceremoniales, administrativas y habitacionales. Su economía combinaba agricultura de valle con recolección de recursos marinos, fluviales y del bosque tropical."
+   },
+   {
+    "t": "El arte de la arcilla y el metal",
+    "x": "Figurinas y modelado: moldes combinados con pastillaje (pequeños relieves de arcilla) para crear estatuillas de chamanes, sacerdotes, músicos, guerreros y bailarines, con tocados, narigueras y orejeras detalladas.\nColor y policromía: muchas piezas conservan pintura post-cocción en tonos vivos de verde turquesa, amarillo, rojo y blanco.\nOrfebrería: técnicas de martillado y repujado en láminas de oro y platino para joyería ceremonial."
+   },
+   {
+    "t": "Por qué esto importa hoy",
+    "x": "Para el Norte de Manabí, esto no es solo un capítulo de museo. Es identidad, es relato y es un atractivo cultural que puede sumarse a la playa, la gastronomía y el paisaje como razón para visitarnos. Conocer la cultura Jama-Coaque es, en el fondo, conocernos un poco más a nosotros mismos.\nFuentes: Museo Casa del Alabado (educa.alabado.org) · Arqueología Ecuatoriana, Club JRD · ICOM / Banco Central del Ecuador. Imagen: fotografía de pieza Jama-Coaque por Dr. Alexey Yakovlev, Creative Commons Attribution-Share Alike 2.0 Generic (Wikimedia Commons)."
+   }
+  ]
+ },
+ "museo-jama": {
+  "titulo": "Museo Arqueológico de Jama",
+  "tipo": "cultura",
+  "secciones": [
+   {
+    "t": "",
+    "x": "Guardián de la memoria Jama-Coaque\nEn las calles Bernardo Espinar y Leandro Medina, en el cantón Jama, se levanta un espacio pequeño en tamaño pero enorme en significado: el Museo Arqueológico de Jama. Su colección actual —296 piezas cuidadosamente restauradas— narra más de dos mil años de historia de la cultura Jama-Coaque, que floreció entre el 355 a.C. y el 1532 d.C. en la cuenca del río Jama, además de vestigios más antiguos de las culturas Valdivia y Chorrera.\nEl museo, sin embargo, no nació de una vitrina intacta. El terremoto del 16 de abril de 2016 dañó gravemente su colección original, y muchas piezas quedaron fragmentadas en cajas durante casi dos años. Gracias a un crédito no reembolsable del Banco de Desarrollo de América Latina y el Caribe (CAF) y el apoyo de la Embajada de Estados Unidos, el museo reabrió sus puertas el 29 de agosto de 2018, devolviendo a Jama una parte esencial de su identidad.\nHoy, sus salas muestran figuras antropomorfas y zoomorfas, sellos de barro, maquetas de templos y representaciones de chamanes, guerreros, pescadores y tejedores: un retrato vivo de cómo se organizaba, creía y trabajaba este pueblo costero. El museo funciona además como biblioteca municipal, y su entrada es completamente gratuita.\nVisitar el Museo Arqueológico de Jama es caminar de cerca junto a quienes habitaron esta tierra siglos antes que nosotros — una parada obligada para quien recorre el Norte de Manabí.\nFuentes: Diario Digital Manabí Noticias · Diario La Hora · ILAM (ilamdir.org) · iwanatrip.com · Prefectura de Manabí."
+   }
+  ]
+ },
+ "museo-montubio": {
+  "titulo": "Museo de la Cultura Montubia",
+  "tipo": "cultura",
+  "secciones": [
+   {
+    "t": "",
+    "x": "La casa que guarda el alma montubia de San Isidro\nEn San Isidro, parroquia rural del cantón Sucre asentada junto al río Cangrejo, se encuentra el primer museo dedicado a la cultura montubia en todo Ecuador. El proyecto nació del trabajo del misionero vasco Juan Ramón Etxebarria, quien desde los años noventa acompaña a las comunidades de San Isidro a través de la Fundación Raíces y Sueños.\nCon el apoyo técnico del Instituto Nacional de Patrimonio Cultural desde enero de 2020, y de instituciones como el Parlamento Andino, la Casa de la Cultura de Manabí y universidades locales, el proyecto \"La Casa Montubia\" se construyó sobre un terreno de 12 hectáreas con materiales propios de la zona —caña guadua, bambú y madera— hasta abrir sus puertas en marzo de 2024.\nSu importancia va más allá de lo local: la cultura montubia, nacida del mestizaje entre pueblos indígenas, españoles y africanos en torno a la economía cacaotera, representa a poco más del 10% de la población ecuatoriana y hasta ahora no contaba con un espacio propio que narrara su historia. El museo recoge amorfinos, chigualos, coplas, música tradicional y piezas arqueológicas de las culturas Valdivia, Machalilla, Chorrera, Manteña, Bahía y Jama-Coaque que se asentaron en San Isidro mucho antes que el pueblo montubio.\nVisitar San Isidro y su Casa Montubia es una invitación a conocer, de manera vivencial, las raíces, la gastronomía, la música y las tradiciones orales del campo manabita. Con recorridos teatralizados, talleres de artesanía y degustaciones típicas, el museo convierte la memoria montubia en una experiencia para disfrutar en familia.\nFuentes: Instituto Nacional de Patrimonio Cultural · museodelaculturamontubia.com · Diócesis de Vitoria-Gasteiz, \"Un misionero vasco impulsa...\" (que.es, 2021) · Diócesis de Vitoria / Gasteizko Elizbarrutia, \"Inmortaliza tu nombre...\" (diocesisvitoria.org) · Revista Mundo Diners · Raíces Operadora de Turismo · Blog de JuanRa Etxebarria (2019). Imagen: diocesisvitoria.org."
+   }
+  ]
+ },
+ "amorfino": {
+  "titulo": "El amorfino",
+  "tipo": "cultura",
+  "secciones": [
+   {
+    "t": "",
+    "x": "La voz poética del Norte de Manabí\nEl amorfino es una de las expresiones más auténticas de la tradición oral montuvia de la costa ecuatoriana y ocupa un lugar especial en Manabí. Su origen combina la herencia de las coplas españolas con el ingenio popular del campesino manabita, dando lugar a versos breves, generalmente improvisados, llenos de humor, picardía, sabiduría y romanticismo.\nLos amorfinos hablan del amor, la naturaleza, la vida cotidiana, el trabajo en el campo, la familia y las costumbres montuvias. Tradicionalmente son interpretados por hombres y mujeres, quienes se responden en un animado contrapunto, demostrando creatividad y agilidad verbal.\nEn el norte de Manabí es frecuente escucharlos durante rodeos montuvios, fiestas patronales, festivales culturales, ferias y celebraciones comunitarias, donde forman parte de la música, la danza y la identidad local. Más que un espectáculo, el amorfino transmite conocimientos, fortalece la memoria colectiva y mantiene viva una tradición.\nEn 2011, el amorfino fue declarado Patrimonio Cultural Inmaterial del Ecuador, reconociendo su valor como símbolo de la identidad costera y de la esencia del patrimonio intangible. Escuchar un amorfino es una de las experiencias más auténticas que puedes vivir en Manabí.\nFuentes: Prefectura de Manabí, Escuela de Amorfino y Tradición Oral · Prefectura de Manabí, Propuesta para la declaratoria del amorfino como Patrimonio Cultural del Ecuador · Universidad Laica Eloy Alfaro de Manabí (ULEAM) · eldiario.ec. Imagen: Wikimedia Commons."
+   }
+  ]
+ },
+ "mision-geodesica": {
+  "titulo": "La Misión Geodésica Francesa",
+  "tipo": "cultura",
+  "secciones": [
+   {
+    "t": "",
+    "x": "1736 — Cuando el mundo vino a medir la Tierra aquí\nEn 1736, la costa de Manabí recibió a la Misión Geodésica Francesa, liderada por Charles Marie de La Condamine, que llegó a Manta en busca de una respuesta científica: la verdadera forma de la Tierra. Lo que muchos no saben es que el norte de la provincia —hoy Pedernales, Jama, San Vicente, Sucre y Chone— formaba parte de la Gobernación de Esmeraldas, conducida por el sabio riobambeño Pedro Vicente Maldonado, quien se convirtió en pieza clave de la expedición.\nSu alianza con los científicos franceses no fue solo un episodio logístico: fue un diálogo entre el saber local y la mirada científica europea, que dio origen al primer mapa detallado de esta región. Ese encuentro —entre el conocimiento del territorio y la curiosidad del mundo— sigue siendo parte de la identidad del norte de Manabí: una tierra abierta, hospitalaria y con una historia que trasciende sus playas.\nFuentes: El Telégrafo, \"La primera Misión Geodésica Francesa\" · Gobernación de Manabí, \"Reseña Histórica\" · Wikipedia, \"Provincia de Manabí\". Imágenes: La Condamine, grabado de Pierre-Philippe Choffard / after Charles-Nicolas Cochin — Pedro Vicente Maldonado, óleo de Enrique Gomezjurado, Museo de Cera de Quito (ambas vía Wikimedia Commons)."
+   }
+  ]
+ },
+ "iche": {
+  "titulo": "Proyecto Iche — Fundación Fuegos",
+  "tipo": "cultura",
+  "secciones": [
+   {
+    "t": "",
+    "x": "Sabores de Manabí: tradición e innovación social\nEn el cantón San Vicente, a pocos minutos de Bahía de Caráquez, se levanta Iche, un ecosistema gastronómico único impulsado por la Fundación Fuegos. Surgido tras el terremoto de 2016 como una iniciativa de resiliencia y desarrollo local, este proyecto rescata el patrimonio culinario manabita para convertirlo en un motor de transformación social e innovación sustentable."
+   },
+   {
+    "t": "Una escuela, un laboratorio y una experiencia",
+    "x": "El corazón de Iche integra cinco ejes: una escuela de cocina, un restaurante laboratorio, un incubador de emprendimientos, un espacio de investigación de insumos locales y, muy pronto, un instituto de formación de tercer nivel. Su propuesta académica forma a jóvenes y emprendedores en técnicas culinarias contemporáneas, sin perder el vínculo con los ingredientes ancestrales de la región: el maní, el plátano, la salprieta y los frutos del mar.\nEl restaurante ofrece una propuesta donde la tradición conversa con la alta cocina, resaltando el trabajo de agricultores, pescadores y recolectores locales. Iche es prueba viva de que la comida no solo nutre, sino que reconstruye comunidades, conserva la biodiversidad y abre oportunidades reales para el desarrollo de la costa ecuatoriana.\nFuentes: Fundación Fuegos (fuegos.ec) · Revista Primicias (2024) · Iniciativa de Gastronomía Sostenible, UNESCO / BID. Imágenes: estructura del Centro Gastronómico Iche (fuegos.ec) — el fogón manabita como centro de innovación culinaria (Primicias)."
+   }
+  ]
+ },
+ "canton-pedernales": {
+  "titulo": "Pedernales",
+  "tipo": "cultura",
+  "secciones": [
+   {
+    "t": "",
+    "x": "Génesis del Nombre del Ecuador"
+   },
+   {
+    "t": "📍 Ubicación",
+    "x": "Ocupa el extremo norte de Manabí, apenas 8 km al norte de la línea ecuatorial. Limita al norte con Esmeraldas, al sur y este con Jama y Chone, y al oeste con el Pacífico. Lo integran 4 parroquias: Pedernales (cabecera), Cojimíes, Diez de Agosto y Atahualpa. A unos 195 km de Manta y 266 km de Quito."
+   },
+   {
+    "t": "Clima",
+    "x": "Tropical húmedo, entre 26 y 28°C. Lluvias de enero a mayo y de septiembre a diciembre; seca de junio a agosto. Julio, agosto, octubre y noviembre son los mejores meses — además, coinciden con la temporada de ballenas jorobadas."
+   },
+   {
+    "t": "Historia",
+    "x": "Cantonizado el 31 de marzo de 1992. Su nombre viene del pedernal, piedra abundante en sus ríos. Fue asentamiento de la cultura Jama-Coaque, y en 1736 la Misión Geodésica Francesa tomó mediciones en Punta Palmar que dieron origen al nombre \"Ecuador\" — por eso la Asamblea Nacional lo declaró \"Génesis del Nombre del Ecuador\". Fue epicentro del terremoto de 2016."
+   },
+   {
+    "t": "Población",
+    "x": "Alrededor de 70.400 habitantes (censo INEC 2022)."
+   },
+   {
+    "t": "Economía",
+    "x": "Pesca artesanal y camaronicultura, productos lácteos, y un turismo creciente por su ubicación costera."
+   },
+   {
+    "t": "Atractivos",
+    "x": "54 km de playas entre Cojimíes y La Cabuya (Cañaveral, Isla del Amor, Punta de los Frailes) · Reserva Ecológica Mache-Chindul y estuario de Cojimíes · Bosque Protector Cerro Pata de Pájaro · avistamiento de ballenas (junio-septiembre) · surf y pesca deportiva."
+   },
+   {
+    "t": "Fiestas",
+    "x": "Agosto es el \"Mes del Turismo y Rescate de la Cultura Ancestral\": Festival del Cangrejo Azul, Festival de la Concha, Festival del Queso y la Cuajada (Atahualpa), Festival de la Langosta (La Chorrera) y Festival de la Corvina y el Robalo (Cojimíes). Cantonización el 31 de marzo."
+   },
+   {
+    "t": "Gastronomía",
+    "x": "Ceviche de camarón, bolones de verde, pescado frito con patacones, encebollado y encocado.\nFuentes: GAD Municipal de Pedernales · Wikipedia (ES/EN) · Prefectura de Manabí · Instituto Geofísico EPN · ViajandoX · AME · El Diario."
+   }
+  ]
+ },
+ "canton-jama": {
+  "titulo": "Jama",
+  "tipo": "cultura",
+  "secciones": [
+   {
+    "t": "",
+    "x": "Cuna del Sol de Oro"
+   },
+   {
+    "t": "📍 Ubicación",
+    "x": "Entre Pedernales y San Vicente, con el Pacífico como límite occidental. 575 km², una sola parroquia (Jama, su cabecera). A unos 146 km de Manta y 329 km de Quito."
+   },
+   {
+    "t": "Clima",
+    "x": "Tropical cálido y húmedo, máximas de 28-30°C. Seca de junio a noviembre (mar más tranquilo); de diciembre a abril el agua está más cálida."
+   },
+   {
+    "t": "Historia",
+    "x": "Cantonizado el 20 de marzo de 1998. Debe su nombre al río Jama, que dio nombre a la cultura precolombina Jama-Coaque (355 a.C.-1532 d.C.), célebre por su cerámica figurativa y la máscara ceremonial del \"Sol de Oro\". El sitio arqueológico San Isidro es el yacimiento más relevante de la zona."
+   },
+   {
+    "t": "Población",
+    "x": "Cerca de 23.250 habitantes."
+   },
+   {
+    "t": "Economía",
+    "x": "Ganadería, pesca y acuacultura, con un turismo costero en crecimiento."
+   },
+   {
+    "t": "Atractivos",
+    "x": "Arco del Amor (Tasaste) y Punta Prieta, acantilado de 27 m · Punta Ballena, mirador para avistar ballenas y delfines · Playa Paraíso (surf y windsurf) · pueblos pesqueros de El Matal y Don Juan · Salto de Simón · Salima, parque arqueológico con pirámide ceremonial · Reserva Ecológica Jama-Coaque."
+   },
+   {
+    "t": "Fiestas",
+    "x": "Cantonización cada 20 de marzo, con desfile cívico de más de 30 instituciones. Fiestas patronales en honor a la Virgen del Carmen, el 15 de junio."
+   },
+   {
+    "t": "Gastronomía",
+    "x": "Ceviche, corviche, viche y tonga (envuelto de hoja de bijao con arroz y pollo o cerdo criollo). También destaca la gallina criolla.\nFuentes: GAD Municipal de Jama · Wikipedia · El Diario · SWI swissinfo."
+   }
+  ]
+ },
+ "canton-sanvicente": {
+  "titulo": "San Vicente",
+  "tipo": "cultura",
+  "secciones": [
+   {
+    "t": "",
+    "x": "Playa de Canoa, la \"segunda Montañita\""
+   },
+   {
+    "t": "📍 Ubicación",
+    "x": "Centro-norte de Manabí, entre el Pacífico y el estuario del río Chone. Parroquia urbana San Vicente (cabecera) y parroquia rural Canoa. El puente \"Los Caras\" (casi 2 km, el más largo del país) lo conecta con Bahía de Caráquez. A unos 118 km de Manta."
+   },
+   {
+    "t": "Clima",
+    "x": "Tropical seco, media anual de 25,9°C. Mejor época: diciembre a mayo, con más sol y mejor oleaje para surf en Canoa."
+   },
+   {
+    "t": "Historia",
+    "x": "Canoa fue parroquia rural desde 1907; el cantón se creó el 16 de noviembre de 1999 al separarse de Sucre. Su nombre honra a San Vicente Ferrer. El terremoto de 2016 dejó daños importantes, hoy en gran parte reconstruido."
+   },
+   {
+    "t": "Población",
+    "x": "Cerca de 25.000 habitantes."
+   },
+   {
+    "t": "Economía",
+    "x": "Agricultura, ganadería y pesca (camarón, ostión, concha, pescado). El turismo es central: está en la Ruta del Spondylus, con la playa de Canoa como principal atractivo y una oferta creciente de deportes extremos."
+   },
+   {
+    "t": "Atractivos",
+    "x": "Playas de San Vicente, Canoa, Briceño, Los Perales, Guayacanes, Punta Napo, Puerto Cabuyal y Cabo Pasado · parapente desde el cerro de Canoa, surf, sandboard, cabalgatas y kayak entre manglares · Refugio de Vida Silvestre Isla Corazón y Fragatas (~60 especies de aves, tortugas de sept. a dic.)."
+   },
+   {
+    "t": "Fiestas",
+    "x": "Cantonización cada 16 de noviembre, con ferias, cabalgatas y desfiles. Canoa tiene su propia fiesta a fines de noviembre, y Briceño suma el festival de la langosta y el langostino."
+   },
+   {
+    "t": "Gastronomía",
+    "x": "\"Bandeja arrecha\" (camarón, concha, pescado y pulpo), corviches, tongas, bolones, empanadas y sal prieta, siempre con el horno de leña manabita.\nFuentes: GAD Municipal de San Vicente · Wikipedia · El Universo · ViajandoX · El Diario · Ecuraíces."
+   }
+  ]
+ },
+ "canton-sucre": {
+  "titulo": "Sucre (Bahía de Caráquez)",
+  "tipo": "cultura",
+  "secciones": [
+   {
+    "t": "",
+    "x": "Puerta y Cuna de la Nacionalidad Ecuatoriana"
+   },
+   {
+    "t": "📍 Ubicación",
+    "x": "Península en la desembocadura del río Chone, frente a Isla Corazón. Parroquias urbanas Bahía de Caráquez y Leónidas Plaza Gutiérrez, y rurales Charapotó y San Isidro. A unos 313 km de Quito."
+   },
+   {
+    "t": "Clima",
+    "x": "Cálido y seco tipo estepario costero, 24-26°C de media. Lluvias de enero a mayo; seco con garúa de junio a diciembre. Diciembre-abril ideal para playa; julio-noviembre, para aves."
+   },
+   {
+    "t": "Historia",
+    "x": "Cantonizado el 3 de noviembre de 1875, en honor al Mariscal Antonio José de Sucre. Puerto clave entre Panamá y Quito en los siglos XVI-XVII. Tras El Niño de 1997 y el terremoto de 1998, se declaró \"Ecociudad\" en 1999 — una de las primeras iniciativas de ciudad ecológica en Ecuador. El puente \"Los Caras\" (con San Vicente) se inauguró en 2010."
+   },
+   {
+    "t": "Población",
+    "x": "62.841 habitantes en el cantón, 22.209 en la ciudad de Bahía de Caráquez."
+   },
+   {
+    "t": "Economía",
+    "x": "Camaronicultura, agricultura, ganadería, avicultura y pesca, más comercio y turismo apalancados en el estuario del río Chone, Isla Corazón y el aeropuerto Los Perales."
+   },
+   {
+    "t": "Atractivos",
+    "x": "Malecón de Bahía de Caráquez · Isla Corazón (Refugio de Vida Silvestre Isla Corazón y Fragatas), manglar en forma de corazón con una de las mayores colonias de aves fragata del Pacífico · Museo Bahía de Caráquez (culturas Valdivia y Bahía) · kitesurf, kayak y avistamiento de delfines · el puente Los Caras como mirador."
+   },
+   {
+    "t": "Fiestas",
+    "x": "Cantonización cada 3 de noviembre, con actos cívicos y culturales en el malecón."
+   },
+   {
+    "t": "Gastronomía",
+    "x": "Viche (típico de Semana Santa), corviche, ceviche de camarón o concha, cangrejadas y proliche, con maní molido como espesante.\nFuentes: GAD Municipal de Sucre · Wikipedia (ES/EN) · El Universo · Ministerio de Cultura y Patrimonio · Instituto Geofísico EPN · El Diario · AME."
+   }
+  ]
+ },
+ "canton-chone": {
+  "titulo": "Chone",
+  "tipo": "cultura",
+  "secciones": [
+   {
+    "t": "",
+    "x": "Sultana del Carrizal"
+   },
+   {
+    "t": "📍 Ubicación",
+    "x": "Noroccidente de Manabí, casi sobre la línea ecuatorial. Con 3.063 km², es uno de los cantones más grandes de la provincia. Parroquias urbanas Chone y Santa Rita, y rurales Canuto, Convento, Chibunga, San Antonio, Eloy Alfaro, Ricaurte y Boyacá."
+   },
+   {
+    "t": "Clima",
+    "x": "Seca-cálida de junio a noviembre (23-28°C) y lluviosa-cálida de diciembre a mayo (hasta 34°C). Junio-noviembre es lo más recomendable para actividades al aire libre."
+   },
+   {
+    "t": "Historia",
+    "x": "Cantonizado el 24 de julio de 1864, con cabildo instalado en 1894. Conocida como \"Sultana del Carrizal\" por la vegetación que bordea el río Chone. Ha enfrentado inundaciones recurrentes en eventos de El Niño (1982-83, 1997-98)."
+   },
+   {
+    "t": "Población",
+    "x": "128.166 habitantes — el cantón más poblado de los cinco."
+   },
+   {
+    "t": "Economía",
+    "x": "Principal centro ganadero de Manabí (~300.000 cabezas de ganado) y una tradición quesera artesanal que sostiene a unas 7.200 familias, declarada Patrimonio Cultural Inmaterial en 2025. La feria ExpoCebú, la mayor feria ganadera del país, y un turismo rural y arqueológico en expansión completan su economía."
+   },
+   {
+    "t": "Atractivos",
+    "x": "Humedal La Segua (sitio Ramsar) · Cuevas de La Dibujada, con petroglifos precolombinos · Cascadas de Guabina, Caracol y Palalache, y piscinas naturales · ExpoCebú Chone (Chone será sede del Congreso Mundial de Criadores Cebú en octubre de 2026)."
+   },
+   {
+    "t": "Fiestas",
+    "x": "Fiestas del Señor de la Buena Esperanza y la Virgen del Quinche, San Pedro y San Pablo en Tarugo (junio), Carnaval y Difuntos. Cantonización el 24 de julio, San Cayetano (7 de agosto) y la feria ganadera de octubre (ExpoCebú)."
+   },
+   {
+    "t": "Gastronomía",
+    "x": "El queso chonero, declarado Patrimonio Cultural Inmaterial del Ecuador, es el producto insignia. La tonga chonera (arroz, salsa de maní y pollo criollo en hoja de plátano) es su plato más representativo.\nFuentes: Prefectura de Manabí · Wikipedia (ES/EN) · ViajandoX · El Diario · El Universo · AME."
+   }
+  ]
+ },
+ "articulo-playas": {
+  "titulo": "Playas del Norte de Manabí",
+  "tipo": "cultura",
+  "secciones": [
+   {
+    "t": "",
+    "x": "Las playas del Norte de Manabí y qué hacer en cada una\nNo hay una sola forma de disfrutar el Pacífico Norte de Manabí. Hay tantas como playas tiene esta franja de costa: unas para remar entre manglares, otras para lanzarse a las olas, otras para no hacer absolutamente nada más que ver caer el sol. En Pedernales, Jama, San Vicente y Sucre, cada arena tiene su propio carácter, y cada visitante puede encontrar la que mejor le hable."
+   },
+   {
+    "t": "1. Canoa (San Vicente): la playa que nunca está quieta",
+    "x": "Canoa es, ante todo, energía: una extensa franja de arena con ambiente relajado de día y animado de noche, rodeada de más de dos mil opciones de hospedaje entre hostales y restaurantes. Es el punto de partida obligado para el surf, el parapente y las caminatas hasta los acantilados de Cabo Pasado, además de paseos a caballo por la orilla al atardecer.\nSurfear al amanecer, cuando el viento aún está calmo, y guardar la tarde para cabalgar rumbo al Cabo."
+   },
+   {
+    "t": "2. Cojimíes y la Isla del Amor (Pedernales): la playa para desconectar en pareja",
+    "x": "En el extremo norte, donde el estuario del río Cojimíes se junta con el mar, un banco de arena blanca de tres hectáreas esconde una piscina natural con forma de corazón: la Isla del Amor. Se llega en una lancha de apenas diez minutos desde Cojimíes, navegando entre manglares donde es común ver aves migratorias.\nNadar en la piscina natural, salir a pescar corvina o róbalo, y cerrar el día con un encocado de corvina frente al estuario."
+   },
+   {
+    "t": "3. San Clemente (Sucre): la playa para aprender a surfear",
+    "x": "San Clemente conserva el aire de caleta de pescadores, con atardeceres que paran el tiempo y un oleaje suave que la hace perfecta para quienes recién empiezan en el surf o el kayak. Es también donde mejor se prueba el viche de mariscos, servido casi siempre frente al mar.\nTomar una primera clase de surf al mediodía y quedarse hasta la puesta de sol con un plato de viche en la mano."
+   },
+   {
+    "t": "4. Briceño y Puerto Cabuyal (San Vicente): la playa para explorar bajo el agua",
+    "x": "Con un ambiente mucho más relajado que sus vecinas, Briceño es el punto de partida hacia Puerto Cabuyal, una comuna pesquera que protege una reserva marina propia. Aquí el kayak, la pesca deportiva y la exploración de corrales marinos reemplazan al bullicio: se viene a mirar, remar y respirar.\nContratar un guía comunitario para explorar el corral marino y salir a pescar acompañado de quienes conocen estas aguas de toda la vida."
+   },
+   {
+    "t": "5. Punta Ballena (Jama): la playa para no hacer nada",
+    "x": "Rodeada de formaciones rocosas únicas —entre ellas el célebre Arco del Amor—, Punta Ballena es el lugar donde el norte de Manabí invita a soltar el teléfono: picnics en la arena, fogatas al caer la noche y atardeceres que no necesitan filtro. Entre junio y octubre, además, es uno de los puntos donde salir en bote a ver ballenas jorobadas.\nLlegar temprano para fotografiar el Arco del Amor con la marea baja, y quedarse hasta después del atardecer con una fogata en la arena.\nCinco playas, cinco ritmos distintos de un mismo mar. El Norte de Manabí no pide que elijas una sola manera de disfrutarlo: solo que llegues con tiempo suficiente para probarlas todas.\nFuentes: El Diario, \"Cinco playas imperdibles para visitar en la zona norte de Manabí\" · Goraymi, \"Isla del Amor en Cojimíes\" · El Universo, \"Cinco playas, una isla y deportes extremos\" · Mongabay, \"Puerto Cabuyal: la comuna que protege una reserva marina\"."
+   }
+  ]
+ },
+ "articulo-naturaleza": {
+  "titulo": "Naturaleza y vida silvestre",
+  "tipo": "cultura",
+  "secciones": [
+   {
+    "t": "",
+    "x": "Donde la selva abraza al mar\nHay lugares que no se visitan, se sienten. En el Pacífico Norte de Manabí —Pedernales, Jama, San Vicente, Sucre y Chone— la tierra guarda un secreto verde que pocos conocen: bosques que aún respiran como hace siglos, manglares que susurran entre las raíces, y humedales donde el cielo se llena de alas cada amanecer."
+   },
+   {
+    "t": "1. Reserva Ecológica Mache-Chindul",
+    "x": "Al norte de Pedernales y Jama se extiende uno de los últimos refugios de bosque húmedo tropical maduro que quedan en la costa ecuatoriana: más de 119.000 hectáreas donde el silencio se llena, de pronto, del rugido lejano de un jaguar o del aullido de un mono aullador negro. Aquí viven más de 1.100 especies de plantas y cerca de 170 especies de aves, muchas de ellas amenazadas y difíciles de ver en cualquier otro lugar del planeta."
+   },
+   {
+    "t": "2. Manglares y estuario de Cojimíes",
+    "x": "En el extremo norte de Pedernales, donde el río se despide del mar, el estuario de Cojimíes teje un laberinto de manglares que es cuna de vida: cangrejos, peces juveniles, aves zancudas y, si la suerte acompaña, delfines nariz de botella jugando entre las corrientes. Las comunidades locales han abierto rutas de canoa que permiten adentrarse en ese silencio verde-azul sin perturbarlo."
+   },
+   {
+    "t": "3. Refugio de Vida Silvestre Isla Corazón y Fragatas",
+    "x": "A solo minutos de Bahía de Caráquez, en el cantón San Vicente, 2.811 hectáreas de manglar reconocidas por BirdLife International como Área de Importancia para la Conservación de las Aves esconden uno de los espectáculos más entrañables del norte de Manabí: colonias de fragatas y garzas que anidan entre las raíces, mientras guías comunitarios conducen a los visitantes en canoa por un túnel natural de manglares."
+   },
+   {
+    "t": "4. Humedal La Segua",
+    "x": "Entre Chone y Tosagua se extiende el humedal más grande de Manabí: 1.836 hectáreas declaradas sitio Ramsar, hogar de alrededor de 200.000 aves y 226 especies distintas, entre residentes y migratorias. Garzas, espátulas rosadas, cigüeñas americanas y caimanes de anteojos —rescatados de la extinción por cacería— conviven en un espejo de agua bordeado de totora y guayacanes.\nLlegar antes del amanecer, cuando las primeras luces despiertan a miles de aves a la vez, es presenciar uno de los espectáculos naturales más conmovedores del país."
+   },
+   {
+    "t": "5. Cabo Pasado",
+    "x": "En la frontera natural entre San Vicente y Jama, los acantilados de Cabo Pasado caen sobre el Pacífico como si la tierra misma quisiera tocar el mar. Es un mirador silencioso, poco transitado, donde el viento y las olas escriben la única banda sonora, y donde los atardeceres pintan el cielo de colores que ningún filtro logra igualar.\nEl Norte de Manabí no solo se prueba en la mesa: se camina, se navega y se escucha. Cada bosque, manglar y humedal que aquí se protege es también un compromiso con quienes vendrán después, para que sigan teniendo un lugar donde asombrarse.\nFuentes: Wikipedia, \"Reserva ecológica Mache-Chindul\" · GAD San Vicente · Ecuavisa, \"Humedal La Segua\" · ViajandoX, \"Estuario del Río Cojimíes\" · Manpanor, \"Conservación\"."
+   }
+  ]
+ },
+ "articulo-cultura": {
+  "titulo": "Cultura y tradiciones",
+  "tipo": "cultura",
+  "secciones": [
+   {
+    "t": "",
+    "x": "La memoria que se canta y se teje\nHay pueblos que llevan su historia escrita en piedra, y hay pueblos que la llevan cantada, tejida y contada de generación en generación. El Norte de Manabí —Pedernales, Jama, San Vicente, Sucre y Chone— es de estos últimos: un territorio donde el pasado precolombino todavía respira en la cerámica de los museos, y donde la voz montubia sigue rimando la vida diaria en amorfinos que nadie ha escrito en un libro."
+   },
+   {
+    "t": "1. La cultura Jama-Coaque: la raíz que nos nombra",
+    "x": "Mucho antes de que existiera la palabra Manabí, entre los ríos Coaque y Jama floreció, durante casi 2.000 años (355 a.C. – 1532 d.C.), la cultura Jama-Coaque: orfebres del barro que modelaron figuras humanas de detalle asombroso —hasta los dedos de las manos—, junto a felinos y aves sagradas que mezclaban lo humano con lo divino. El sitio arqueológico de San Isidro, con su montículo ceremonial, sigue siendo el testigo silencioso de aquella civilización."
+   },
+   {
+    "t": "2. Museo Bahía de Caráquez: donde el pasado se conserva",
+    "x": "En el malecón de Bahía de Caráquez, el Museo Bahía guarda la exposición permanente \"Orígenes, Caras, Jamas y Coaques\": un recorrido por las culturas cara, jama, coaque y manteño-huancavilca que poblaron el norte de Manabí. El museo también sostiene dos salas de arte contemporáneo con \"Claves del Arte\", prueba de que la creación en Manabí nunca se detuvo."
+   },
+   {
+    "t": "3. Los amorfinos: la voz montubia que no se escribe, se canta",
+    "x": "Nacidos en la Colonia, con eco de la poesía española del Siglo de Oro pero vestidos con el habla costeña, los amorfinos son coplas breves —de dos a cuatro versos, casi siempre octosílabos— cargadas de humor, doble sentido y sabiduría popular. En 2011 fueron declarados Patrimonio Cultural Inmaterial del Ecuador."
+   },
+   {
+    "t": "4. El rodeo montubio: destreza, orgullo y fiesta",
+    "x": "Nacido en las haciendas ganaderas de la costa, el rodeo montubio fue durante mucho tiempo cosa de patrones y sus familias; hoy es una fiesta popular multitudinaria que en Chone y otros cantones de Manabí llena las plazas cada julio. Jinetes descalzos, con jean, espuelas y sombrero de ala ancha, demuestran su destreza en la monta del toro y la suerte del lazo."
+   },
+   {
+    "t": "5. Las fiestas de cantonización: cuando el pueblo entero vuelve a casa",
+    "x": "Cada cantón del norte de Manabí tiene su propia fecha para celebrarse a sí mismo: pregones con carros alegóricos y danzas tradicionales, desfiles de candidatas a reina, retretas de la banda de pueblo y noches de música en la plaza central. En Chone, las fiestas de julio hacen que quienes emigraron a Guayaquil o Quito vuelvan solo para gritar, una vez más, \"¡Viva Chone!\" junto a los suyos.\nEl Norte de Manabí no solo se prueba en la mesa ni se recorre en la naturaleza: también se escucha en un amorfino, se ve en una vasija de mil años y se vive en cada fiesta que junta al pueblo entero. Conocer su cultura es la manera más honesta de conocer su gente.\nFuentes: Wikipedia, \"Cultura Jama Coaque\" · Viceministerio de Cultura y Patrimonio · ViajandoX, \"Museo Bahía de Caráquez\" · El Diario, \"Amorfinos manabitas\" · Ecuador Travel, \"El Rodeo Montuvio\" · Nan Magazine, \"Rodeo Montubio\" · Goraymi, \"Fiestas de cantonización de Chone\"."
+   }
+  ]
+ },
+ "articulo-gastronomia": {
+  "titulo": "Gastronomía manabita",
+  "tipo": "cultura",
+  "secciones": [
+   {
+    "t": "",
+    "x": "Sabores que se cuentan con aromas\nHay territorios que se cuentan con palabras, y hay territorios que se cuentan con aromas. El Pacífico Norte de Manabí —Pedernales, Jama, San Vicente, Sucre y Chone— es de los segundos: se explica mejor en el humo de una leña encendida al amanecer, en el golpe del maní en la piedra de moler, en las manos curtidas de las mujeres que durante generaciones han guardado la forma exacta de amarrar una hoja de plátano. Esta sazón no nació ayer: el maíz y el maní ya se cultivaban en este suelo hace más de 9.000 años, y hoy la Cocina Tradicional Manabita es Patrimonio Inmaterial del Ecuador."
+   },
+   {
+    "t": "El viche",
+    "x": "Conocido como la \"sopa de los dioses\": maní, yuca, verde, camote y pescado o camarón de río hervidos a fuego lento hasta que el aroma se convierte en abrazo. Se cree que nació para alimentar el trabajo duro de pescadores y agricultores, y hoy sigue siendo la ternura hecha caldo con la que las familias manabitas reciben a sus visitas."
+   },
+   {
+    "t": "El corviche",
+    "x": "Esa masa dorada de plátano verde y maní rellena de pescado o camarón es la merienda que sabe a tarde de playa, a filo de mar, a risas compartidas bajo un toldo de caña."
+   },
+   {
+    "t": "El ceviche de concha negra",
+    "x": "Propio de las comunidades costeras de San Vicente y Pedernales, lleva algo que pocos ceviches del mundo tienen: la tinta natural de la propia concha, mezclada con limón, cebolla y cilantro. Los pescadores lo consideran fuente de energía y de buena suerte."
+   },
+   {
+    "t": "La tonga",
+    "x": "En Chone, este envuelto de arroz, maduro, maní y carne cocido en hoja de plátano nació, cuentan los abuelos, de las mujeres que enviaban el almuerzo caliente a sus hombres en la montaña durante los años del caucho. Hoy es parte del patrimonio culinario que identifica a Manabí ante el país entero."
+   },
+   {
+    "t": "El arroz marinero",
+    "x": "Especialidad de Jama: la generosidad del estuario convertida en fiesta, con camarón, cangrejo, pescado y un toque de maní y aguacate que amarra todos los sabores del mar en un solo bocado."
+   },
+   {
+    "t": "El horno manabita y sus acompañantes",
+    "x": "Casi todo pasa por el horno manabita, ese fogón de barro y leña con raíces en las culturas Valdivia, Chorrera y Machalilla, declarado Patrimonio Inmaterial en 2023. En la mesa tampoco faltan la salprieta (maíz y maní tostados con achiote y culantro), el queso manaba (elaborado desde hace más de dos siglos con leche sin pasteurizar) y la menestra de habichuelas con achiote y queso criollo."
+   },
+   {
+    "t": "Dónde probarlos",
+    "x": "Viche y experiencia ancestral → Restaurante-Escuela ICHE, en San Vicente, corazón de la ruta Latitud ICHE.\nCorviche frente al mar → Coco Solo, en Cojimíes (Pedernales), con el chef Sebastián Reveli.\nArroz marinero con sabor a estuario → Gloria, en Jama, bajo las manos de la chef Valentina Colibrí.\nCeviche de concha con vista al estuario → Cevichón, en Bahía de Caráquez.\nTonga con historia → La Terraza, en Chone —cuna de este plato—.\nComer en el Norte de Manabí es sentarse a la mesa con la historia, en la ruta gastronómica Latitud ICHE —la primera mancomunada del Ecuador—. Así que la próxima vez que el Pacífico Norte te reciba, no llegues con prisa: llega con hambre de verdad, esa que solo se sacia con memoria, mar y candela.\nFuentes: El Universo, \"Gastronomía típica, en dos actos en el norte de Manabí\" · El Diario, \"Platos poco conocidos, pero tradicionales\" · Goraymi · Slow Food, \"Latitud Iche\" · Turisec · SWI swissinfo.ch · El Telégrafo · La Hora · AME, \"La tonga\" · Wikipedia, \"Tonga (comida)\" · Ecuavisa, \"El horno de leña manabita\" · Revista Mundo Diners, \"Sal prieta\" · Mundoquesos, \"Queso Manaba\"."
+   }
+  ]
+ },
+ "articulo-aventura": {
+  "titulo": "Deportes de aventura",
+  "tipo": "cultura",
+  "secciones": [
+   {
+    "t": "",
+    "x": "Sintiendo el pulso del Pacífico Norte\nHay quienes vienen al Norte de Manabí buscando solo playa y silencio. Y hay quienes vienen buscando adrenalina, y la encuentran de sobra: olas que atraen a los mejores surfistas del país, corrientes de viento que levantan parapentes sobre los acantilados, cascadas escondidas en la selva que invitan a saltar, y un mar donde, en la época correcta, hasta las ballenas se dejan ver."
+   },
+   {
+    "t": "1. Surf en Canoa",
+    "x": "La playa de Canoa, en el cantón San Vicente, es sinónimo de surf en Ecuador. En 2026 volvió a ser sede de una válida del Campeonato Nacional de Surf tras dos décadas de ausencia, reuniendo a decenas de atletas en categorías de shortboard, longboard, bodyboard y SUP. Sus olas, generosas y constantes, reciben tanto a principiantes como a competidores que arriesgan maniobras aéreas frente a la arena.\nNo hace falta competir para sentir la emoción: cualquier tarde en Canoa, con la tabla bajo el brazo y el sol cayendo, ya es una victoria."
+   },
+   {
+    "t": "2. Parapente y alas delta sobre Canoa",
+    "x": "Los mismos vientos que empujan las olas de Canoa suben por sus acantilados y crean condiciones ideales para volar. Operadores turísticos autorizados ofrecen vuelos en parapente y alas delta desde plataformas junto al mar, permitiendo ver desde el aire lo que a pie toma horas recorrer."
+   },
+   {
+    "t": "3. Kitesurf en San Vicente",
+    "x": "En la desembocadura del río Chone, donde el viento sopla con fuerza casi todo el año, San Vicente se ha ganado un lugar entre los puntos de kitesurf de la costa ecuatoriana. El estuario ofrece aguas más calmas para quienes empiezan, mientras que mar afuera el oleaje reta a los más experimentados."
+   },
+   {
+    "t": "4. Salto de Simón: cascada, trekking y campamento",
+    "x": "A unos 5 kilómetros del centro de Jama, en pleno bosque seco tropical, el río se despeña 40 metros para formar el Salto de Simón, una piscina natural rodeada de laurel, bálsamo, guabo y pechiche endémicos. El sendero hasta la cascada es en sí mismo una aventura: hay que caminar, trepar tramos de roca y, si el cuerpo lo permite, acampar junto al agua."
+   },
+   {
+    "t": "5. Avistamiento de ballenas en Punta Ballena",
+    "x": "Entre junio y octubre, las ballenas jorobadas migran desde la Antártida hasta las aguas cálidas de Ecuador, y frente a Punta Ballena, en Jama, es posible salir en bote a contemplarlas saltar y golpear el agua con su cola a pocos metros de distancia.\nContratar operadores autorizados y respetar las distancias de seguridad no es un trámite: es la manera de asegurar que este espectáculo siga repitiéndose cada año.\nEl Norte de Manabí no solo se prueba, se recorre y se escucha: también se vive al límite. Cada ola, cada corriente de viento y cada cascada son una invitación a descubrir hasta dónde puede llegar tu propia aventura.\nFuentes: TC Televisión, \"Canoa volvió al circuito nacional de surf\" · Ecuador Turístico, \"Playa de Canoa: parapente, alas delta y surf\" · El Universo, \"Feriado en Manabí: surf, kitesurf y parapente\" · Turisec, \"Jama tiene joyas para el turismo\" · Primicias, \"Ver ballenas jorobadas\"."
+   }
+  ]
+ },
+ "centro-datos-acceso": {
+  "titulo": "Centro de Datos",
+  "tipo": "plataforma",
+  "secciones": [
+   {
+    "t": "",
+    "x": "El Centro de Datos es el observatorio completo del Norte de Manabí, pensado para instituciones, investigadores y medios. Para proteger la calidad de la información, el acceso se autoriza de forma manual: completa el formulario con tus datos y el motivo de consulta, y te enviaremos el acceso por correo una vez revisada tu solicitud.\nEl formulario de solicitud está en camino. Mientras tanto, escríbenos directo indicando tu nombre, apellidos, correo y motivo de consulta:\n✉️ manabia963@gmail.com"
+   }
+  ]
+ }
+}
