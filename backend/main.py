@@ -708,6 +708,11 @@ def respuesta_sin_info(canton: str = "", fuera_de_zona: bool = False) -> dict:
     """Mensaje fijo cuando Mana no tiene información (o la pregunta no es del Norte de Manabí),
     con una sugerencia de evento próximo cuando hay alguno."""
     base = MENSAJE_FUERA_DE_ZONA if fuera_de_zona else MENSAJE_SIN_INFO
+    r = _respuesta_sin_info_base(base, canton)
+    r["_sin_info"] = True          # chat_mana puede intentar antes con Claude (conocimiento general)
+    return r
+
+def _respuesta_sin_info_base(base: str, canton: str) -> dict:
     resultados_eventos = buscar_eventos(canton=canton)
     if resultados_eventos:
         respuesta_ev, lista_eventos = armar_respuesta_eventos(resultados_eventos)
@@ -773,8 +778,14 @@ def chat_mana(request: PreguntaRequest, http_request: Request = None):
         resultado = _chat_mana_interno(request)
         organizado = _organizar_por_tipo(request, resultado, ip, historial_previo)
         resultado = organizado if organizado is not None else _refinar_con_claude(request, resultado, ip, historial_previo)
-    resultado.pop("_resultados", None)
-    resultado.pop("_filtros", None)
+    # Si no hay información en la base ni en los documentos, Claude intenta con conocimiento general
+    # de Manabí y del turismo (señalado como tal) antes de rendirse.
+    if resultado.get("_sin_info") and not resultado.get("_ya_consultado") and claude_mana.claude_activo():
+        extra = _responder_con_conocimiento(request, ip, historial_previo, forzar=True)
+        if extra and not extra.get("_sin_info"):
+            resultado = extra
+    for k in ("_resultados", "_filtros", "_sin_info", "_ya_consultado"):
+        resultado.pop(k, None)
 
     if resultado.get("respuesta"):
         if resultado.get("contexto") is None:
@@ -853,8 +864,8 @@ def _responder_por_atributo(request: PreguntaRequest):
     if any(p in texto_norm.split() or p in texto_norm for p in _PALABRAS_RUTA):
         return None
     attr = _detectar_atributo(texto_norm)
-    if not attr:
-        return None
+    if not attr or re.search(r"\b(seguro|segura|seguros|seguridad|peligro\w*|riesgo\w*|enferm\w*|salud|vacuna\w*)\b", texto_norm):
+        return None                      # "¿es seguro ir con niños?" es una pregunta de consejo, no un filtro
     categoria, canton = interpretar_consulta(texto)
     pool = _pool_busqueda(categoria, canton)
     zona = _zona(canton)
@@ -899,6 +910,8 @@ def _responder_con_guia(request: PreguntaRequest, ip: str, historial: list):
         return None
     texto_norm = normalizar(texto)
     contexto_previo = request.contexto or {}
+    if re.search(r"\b(seguro|segura|seguridad|peligro\w*|riesgo\w*|enferm\w*|vacuna\w*)\b", texto_norm):
+        return None                      # consejos de seguridad/salud: los responde el modo conocimiento
     # Seguimientos de preguntas anteriores ("sí", "más") se manejan en el flujo normal
     if contexto_previo.get("categoria_seguimiento") or es_continuacion(texto_norm):
         return None
@@ -951,7 +964,7 @@ def _responder_con_guia(request: PreguntaRequest, ip: str, historial: list):
 # ───────────────────────── Conocimiento: la plataforma, cultura, historia, gastronomía… ─────────────────────────
 UMBRAL_SITIO = 6.0          # puntaje mínimo para responder sin IA con un texto de la página
 
-def _responder_con_conocimiento(request: PreguntaRequest, ip: str, historial: list):
+def _responder_con_conocimiento(request: PreguntaRequest, ip: str, historial: list, forzar: bool = False):
     """Preguntas que no son 'búsqueda de un lugar': qué es Manabía, preguntas frecuentes, cultura,
     historia, tradiciones, gastronomía, cantones, privacidad… Con Claude: responde con los textos de
     la página + guías + lugares de la base como contexto verificado (y conocimiento general de Manabí,
@@ -964,19 +977,19 @@ def _responder_con_conocimiento(request: PreguntaRequest, ip: str, historial: li
     if ctx_prev.get("categoria_seguimiento") or es_continuacion(texto_norm):
         return None
     resp_fija, _ = verificar_saludo(texto_norm)
-    if resp_fija:
+    if resp_fija and not re.search(r"\b(seguro|segura|seguridad|peligro\w*|riesgo\w*|enferm\w*|vacuna\w*)\b", texto_norm):
         return None
     info = conocimiento.pide_conocimiento(texto)
     categoria, canton = interpretar_consulta(texto)
     hay_cat = bool(categoria) and categoria != "GENERAL"
-    if hay_cat and not info:
+    if hay_cat and not info and not forzar:
         return None                      # búsqueda de lugares: la resuelve la base de datos
     candidatos = conocimiento.mejor_candidato_sitio(texto, 4)
     mejor = candidatos[0][0] if candidatos else 0.0
     cubre = bool(candidatos) and conocimiento.cobertura_sitio(texto, candidatos[0][1]) >= 0.99 and mejor >= 2.0
     activo = claude_mana.claude_activo()
     palabras = len(texto_norm.split())
-    if not info and not (activo and not hay_cat and not canton and palabras >= 3) and mejor < UMBRAL_SITIO * 1.6:
+    if not forzar and not info and not (activo and not hay_cat and not canton and palabras >= 3) and mejor < UMBRAL_SITIO * 1.6:
         return None
 
     sitio = [c for s, c in candidatos if s >= max(2.0, mejor * 0.45)][:3]
@@ -996,10 +1009,12 @@ def _responder_con_conocimiento(request: PreguntaRequest, ip: str, historial: li
         d = claude_mana.consultar_conocimiento(texto, historial, sitio, guias, lugares, ip)
         if d:
             if d["estado"] == "fuera_de_zona":
-                return respuesta_sin_info("", fuera_de_zona=True)
+                r = respuesta_sin_info("", fuera_de_zona=True); r["_ya_consultado"] = True
+                return r
             if d["estado"] == "sin_info" or not d["texto"]:
                 if not sitio or not (mejor >= UMBRAL_SITIO or cubre):
-                    return respuesta_sin_info(canton)
+                    r = respuesta_sin_info(canton); r["_ya_consultado"] = True
+                    return r
             else:
                 cuerpo = d["texto"]
                 if d["origen"] == "general":
@@ -1014,7 +1029,7 @@ def _responder_con_conocimiento(request: PreguntaRequest, ip: str, historial: li
                     return {"respuesta": respuesta, "contexto": ctx, "lugares": mostrados}
                 return {"respuesta": cuerpo, "contexto": {"ultimo_canton_mencionado": normalizar(canton)} if canton else {}}
     # Sin Claude (o sin respuesta): texto de la página tal cual
-    if sitio and (mejor >= UMBRAL_SITIO or (info and cubre)):
+    if sitio and (mejor >= UMBRAL_SITIO or (info and cubre)) and conocimiento.cobertura_sitio(texto, sitio[0]) >= 0.5:
         c = sitio[0]
         if c["tipo"] == "faq":
             cuerpo = f"**{c['pregunta']}**\n{c['texto']}"
