@@ -234,3 +234,132 @@ def pide_transporte_o_precio(texto):
     if toks & {"bus", "vuelo", "carro", "gasolina", "pasaje", "tricimoto", "bicitaxi", "camioneta", "llegar"}:
         return True
     return bool(re.search(r"\b(taxi|taxis)\b", tn) and re.search(r"\b(precio|cuesta|cuestan|costo|tarifa|tarifas|cuanto)\b", tn))
+
+
+# ═════════════════════════ Textos de la página (preguntas frecuentes, cultura, cantones, legal…) ═════════════════════════
+# Se generan desde frontend/index.html (MODALES_FOOTER y FAQ_DATOS) y se guardan en sitio.json.
+# Son contenido propio de Manabía: Mana los usa como conocimiento verificado.
+_RUTA_SITIO = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sitio.json")
+_MAX_CHUNK = 1500
+
+def _cargar_sitio():
+    try:
+        with open(_RUTA_SITIO, encoding="utf-8") as f:
+            sitio = json.load(f)
+    except Exception:
+        return []
+    out = []
+    for i, it in enumerate(sitio.get("faq", {}).get("items", []), 1):
+        out.append({"id": f"faq{i}", "doc": "faq", "tipo": "faq", "titulo": "Preguntas frecuentes",
+                    "seccion": "", "pregunta": it["q"], "texto": it["a"]})
+    for clave, d in sitio.items():
+        if clave == "faq":
+            continue
+        grupo, n = [], 0
+        def cerrar():
+            nonlocal grupo, n
+            if grupo:
+                n += 1
+                titulos = [t for t, _ in grupo if t]
+                out.append({"id": f"{clave}_{n}", "doc": clave, "tipo": d["tipo"], "titulo": d["titulo"],
+                            "seccion": titulos[0] if titulos else "", "pregunta": d["titulo"] + (": " + titulos[0] if titulos else ""),
+                            "texto": "\n\n".join((f"**{t}**\n" if t else "") + x for t, x in grupo)})
+                grupo = []
+        for s in d["secciones"]:
+            largo = sum(len(x) for _, x in grupo)
+            if grupo and largo + len(s["x"]) > _MAX_CHUNK:
+                cerrar()
+            grupo.append((s["t"], s["x"]))
+        cerrar()
+    return out
+
+SITIO = _cargar_sitio()
+SITIO_POR_ID = {c["id"]: c for c in SITIO}
+
+_SIN_SITIO = {"gratis": "gratuito", "cobran": "gratuito", "cobra": "gratuito", "pagar": "gratuito", "costo": "gratuito",
+              "registro": "registrar", "registrarme": "registrar", "cuenta": "registrar", "inscribir": "registrar",
+              "negocio": "negocio", "emprendimiento": "negocio", "empresa": "negocio", "local": "negocio", "publicitar": "negocio", "promocionar": "negocio",
+              "montubio": "montubio", "montuvio": "montubio", "montuvia": "montubio", "montubia": "montubio", "montubios": "montubio", "montuvios": "montubio",
+              "comida": "gastronomia", "platos": "gastronomia", "plato": "gastronomia", "tipico": "gastronomia", "tipica": "gastronomia", "tipicos": "gastronomia", "tipicas": "gastronomia", "comer": "gastronomia", "cocina": "gastronomia",
+              "ancestral": "ancestral", "ancestrales": "ancestral", "arqueologia": "arqueologico", "arqueologica": "arqueologico", "arqueologicos": "arqueologico", "ceramica": "arqueologico",
+              "correo": "contacto", "email": "contacto", "escribir": "contacto", "whatsapp": "contacto", "telefono": "contacto", "contactar": "contacto",
+              "datos": "privacidad", "privacidad": "privacidad", "cookies": "cookies", "terminos": "terminos", "condiciones": "terminos", "legal": "terminos",
+              "copla": "amorfino", "coplas": "amorfino", "versos": "amorfino", "poesia": "amorfino",
+              "poner": "negocio", "agregar": "negocio", "incluir": "negocio", "aparecer": "negocio", "publicar": "negocio", "movil": "celular", "telefono_movil": "celular", "app": "celular", "aplicacion": "celular"}
+_STOP_S = _STOP | {"sobre", "acerca", "cuentame", "cuenta", "dime", "puedes", "pueden", "decir", "saber", "conocer", "hablame", "explicame", "explica", "informacion", "info",
+                   "pagina", "sitio", "plataforma", "web", "manabi", "norte", "region", "zona", "mana", "quien", "quienes", "es", "son", "fue", "era", "cual", "tiene", "tienen", "hace", "hacer", "esta", "estan"}
+
+def _tok_s(texto):
+    out = []
+    for w in re.findall(r"[a-z0-9]+", normalizar(texto)):
+        if w in _STOP_S or len(w) < 3:
+            continue
+        w = _SIN_SITIO.get(w, w)
+        if len(w) > 4 and w.endswith("s"):
+            w = w[:-1]
+        out.append(w)
+    return out
+
+_S_TOK, _S_DF = {}, {}
+for _c in SITIO:
+    _t = _tok_s(_c["texto"]) + _tok_s(_c["pregunta"]) * 3 + _tok_s(_c["titulo"]) * 2 + _tok_s(_c["seccion"]) * 2
+    _S_TOK[_c["id"]] = _t
+    for _w in set(_t):
+        _S_DF[_w] = _S_DF.get(_w, 0) + 1
+_SN = max(len(SITIO), 1)
+
+def buscar_sitio(texto, k=4):
+    """[(puntaje, chunk)] de los textos de la página que mejor responden. Puntaje = suma de idf de las palabras en común."""
+    q = set(_tok_s(texto))
+    if not q:
+        return []
+    res = []
+    for c in SITIO:
+        dt = _S_TOK[c["id"]]
+        s = 0.0
+        for t in q:
+            if t in dt:
+                s += (1 + math.log(dt.count(t))) * math.log(1 + _SN / _S_DF.get(t, 1))
+        if s:
+            res.append((s, c))
+    res.sort(key=lambda x: -x[0])
+    return res[:k]
+
+# Preguntas de conocimiento (qué es, historia, cultura…): no son búsquedas de un lugar.
+_RE_INFO = re.compile(
+    r"\b(que es|que son|que significa|significa|significado|quien fue|quienes son|quien es|quienes|historia|historico|origen|orige?nes|"
+    r"cuentame|hablame|explicame|cuenta|curiosidad(es)?|sabias|dato(s)? curioso(s)?|por que|como se (hace|prepara|baila|dice|llama|celebra)|"
+    r"tradicion(es)?|costumbre(s)?|cultura(l|s)?|leyenda(s)?|mito(s)?|montubi[oa]s?|montuvi[oa]s?|ancestral(es)?|arqueolog\w*|amorfino(s)?|"
+    r"gente|idioma|dialecto|artesania(s)?|fiesta(s)? tradicional|plato(s)? tipico(s)?|comida tipica|de que trata|como funciona|"
+    r"es gratis|gratis|gratuito|privacidad|cookies|terminos|condiciones|registrar(me)?|mi negocio|mi hotel|mi restaurante|anunciar|aliado(s)?|contactar|contacto|correo|quienes somos)\b")
+
+def pide_conocimiento(texto):
+    return bool(_RE_INFO.search(normalizar(texto)))
+
+
+def cobertura_sitio(texto, c):
+    """Fracción de las palabras de la pregunta que aparecen en el texto de la página (0 a 1)."""
+    q = set(_tok_s(texto))
+    if not q:
+        return 0.0
+    dt = set(_S_TOK[c["id"]])
+    return sum(1 for t in q if t in dt) / len(q)
+
+def mejor_candidato_sitio(texto, k=4):
+    """Como buscar_sitio, pero ordena primero por cobertura de la pregunta y luego por puntaje."""
+    c = buscar_sitio(texto, 8)
+    c.sort(key=lambda x: -x[0] * (0.5 + cobertura_sitio(texto, x[1])))
+    return c[:k]
+
+def bloque_relevante(texto, c):
+    """Si el texto tiene varios apartados (por ejemplo 'El viche', 'El corviche', 'La tonga'), devuelve solo
+    el que más se parece a la pregunta; si no hay uno claro, el texto completo."""
+    bloques = [b for b in c["texto"].split("\n\n") if b.strip()]
+    if len(bloques) < 3:
+        return c["texto"]
+    q = set(_tok_s(texto))
+    puntos = [(len(q & set(_tok_s(b))), b) for b in bloques]
+    mejor = max(p for p, _ in puntos)
+    if mejor == 0 or sum(1 for p, _ in puntos if p == mejor) != 1:
+        return c["texto"]
+    return next(b for p, b in puntos if p == mejor)
