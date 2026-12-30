@@ -322,9 +322,26 @@ a{text-decoration:none;}
   .chat-panel{width:calc(100vw - 24px);right:12px;bottom:80px;}
   .modal-fullscreen{width:100vw;}
 }
+
+/* ═══ BANNER PROVISIONAL DE SOLIDARIDAD — para quitarlo: borrar este bloque CSS, el bloque HTML marcado y la función cerrarBannerSolidaridad ═══ */
+.banner-solidaridad{background:var(--navy);color:#fff;padding:10px 48px 10px 20px;font-size:14px;line-height:1.45;text-align:center;position:relative;z-index:310;}
+.banner-solidaridad strong{font-weight:700;}
+.banner-solidaridad-cerrar{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:transparent;border:0;color:#fff;font-size:22px;line-height:1;width:32px;height:32px;border-radius:50%;cursor:pointer;opacity:.8;}
+.banner-solidaridad-cerrar:hover,.banner-solidaridad-cerrar:focus-visible{opacity:1;background:rgba(255,255,255,.15);outline:none;}
+@media(max-width:600px){.banner-solidaridad{font-size:13px;padding:10px 44px 10px 14px;text-align:left;}}
 </style>
 </head>
 <body>
+
+<!-- BANNER PROVISIONAL DE SOLIDARIDAD (borrar este bloque para quitarlo) -->
+<div class="banner-solidaridad" id="banner-solidaridad" role="status" hidden>
+  <span aria-hidden="true">💙</span> Nos solidarizamos con las comunidades del norte de Manabí, especialmente del <strong>Cantón San Vicente</strong>, ante los embates de la naturaleza.
+  <button type="button" class="banner-solidaridad-cerrar" onclick="cerrarBannerSolidaridad()" aria-label="Cerrar mensaje">&times;</button>
+</div>
+<script>
+(function(){ try{ if(sessionStorage.getItem('mb_banner_solidaridad')!=='1') document.getElementById('banner-solidaridad').hidden=false; }catch(e){ document.getElementById('banner-solidaridad').hidden=false; } })();
+function cerrarBannerSolidaridad(){ document.getElementById('banner-solidaridad').hidden=true; try{ sessionStorage.setItem('mb_banner_solidaridad','1'); }catch(e){} }
+</script>
 
 <!-- HEADER -->
 <header class="header">
