@@ -144,6 +144,41 @@ def _limpiar_referencia(valor):
 
 import re as _re_modulo
 
+
+def _palabras_contenidas(a: str, b: str) -> bool:
+    """True si las palabras de `a` aparecen completas y en orden dentro de `b` (no por pedazos de palabra)."""
+    return bool(a) and bool(_re_modulo.search(r"(?<![a-z0-9])" + _re_modulo.escape(a) + r"(?![a-z0-9])", b))
+
+def _mascara_ubicacion(df, col_canton, col_parroquia, termino, col_dir=None):
+    """Filas que pertenecen a la ubicación nombrada, distinguiendo CANTÓN de PARROQUIA:
+    - Si el nombre es un cantón (Sucre, Pedernales, Jama, Chone, San Vicente…): todo ese cantón.
+    - Si es una parroquia o localidad (Bahía, Charapotó, San Isidro, Canoa…): SOLO esa parroquia,
+      aunque pertenezca al mismo cantón que otras. 'Bahía' y 'Bahía de Caráquez' cuentan como la misma.
+    - Si la parroquia de una fila está vacía, se mira la dirección.
+    Compara por palabras completas, no por pedazos de texto."""
+    t = normalizar(termino)
+    vacio = pd.Series([False] * len(df), index=df.index)
+    if not t:
+        return ~vacio
+    cant = df[col_canton].astype(str).apply(normalizar) if col_canton else pd.Series([""] * len(df), index=df.index)
+    parr = df[col_parroquia].astype(str).apply(normalizar) if col_parroquia else pd.Series([""] * len(df), index=df.index)
+    cant = cant.replace("nan", "")
+    parr = parr.replace("nan", "")
+    es_canton = bool(col_canton) and (cant == t).any()
+    if es_canton:
+        return cant == t
+    def encaja(v):
+        return bool(v) and (_palabras_contenidas(t, v) or (len(v) >= 4 and _palabras_contenidas(v, t)))
+    m_parr = parr.apply(encaja) if col_parroquia else vacio
+    if col_dir and col_parroquia:
+        dirs = df[col_dir].astype(str).apply(normalizar)
+        m_parr = m_parr | ((parr == "") & dirs.apply(lambda v: _palabras_contenidas(t, v)))
+    if m_parr.any():
+        return m_parr
+    # Nombre que no es ni cantón ni parroquia conocida (p. ej. "Chirije" mal escrito): comportamiento amplio anterior
+    m = cant.apply(lambda v: _palabras_contenidas(t, v)) | parr.apply(lambda v: _palabras_contenidas(t, v))
+    return m
+
 def es_codigo_plus(valor):
     """Detecta un Código Plus de Google Maps (ej. 'QPXP+42Q, Jama' o '9HVG+FR Bahia de Caraquez').
     Formato real: 4-8 caracteres del alfabeto de Open Location Code + '+' + 2-3 caracteres,
@@ -503,16 +538,11 @@ def buscar_lugares(consulta: str = "", canton: str = "", categoria: str = "", ta
         df = df[df[col_nombre].astype(str).str.strip() != '']
         df = df[df[col_nombre].astype(str).str.lower().str.strip() != 'nan']
 
-    # FILTRO CANTÓN: busca en cantón Y parroquia de forma independiente
+    # FILTRO UBICACIÓN: distingue cantón de parroquia (ver _mascara_ubicacion)
     if canton and (col_canton or col_parroquia):
-        canton_norm = normalizar(canton)
-        mask = pd.Series([False] * len(df), index=df.index)
-        if col_canton:
-            mask = mask | df[col_canton].astype(str).apply(normalizar).str.contains(canton_norm, na=False)
-        if col_parroquia:
-            mask = mask | df[col_parroquia].astype(str).apply(normalizar).str.contains(canton_norm, na=False)
-        df = df[mask]
-        print(f"Después de filtro cantón '{canton}': {len(df)} filas")
+        col_dir = encontrar_columna(df, ["Dirección", "Direccion"])
+        df = df[_mascara_ubicacion(df, col_canton, col_parroquia, canton, col_dir)]
+        print(f"Después de filtro ubicación '{canton}': {len(df)} filas")
 
     # FILTRO CATEGORÍA: busca en categoría Y subcategoría de forma independiente
     if categoria and (col_categoria or col_subcategoria):
@@ -727,8 +757,8 @@ def buscar_eventos(canton: str = "", categoria: str = ""):
     col_pub_priv = encontrar_columna(df, ["Público / Privado", "Publico / Privado"])
     col_inpc = encontrar_columna(df, ["Calific. INPC", "Calificación INPC"])
 
-    if canton and col_canton:
-        df = df[df[col_canton].astype(str).apply(normalizar).str.contains(normalizar(canton), na=False)]
+    if canton and (col_canton or col_parroquia):
+        df = df[_mascara_ubicacion(df, col_canton, col_parroquia, canton)]
     if categoria and col_categoria:
         df = df[df[col_categoria].astype(str).apply(normalizar).str.contains(normalizar(categoria), na=False)]
 
