@@ -1352,9 +1352,12 @@ def _chat_mana_interno(request: PreguntaRequest):
     )
 
     if len(palabras_busqueda) >= 1 and not es_solo_la_palabra_de_categoria:
-        resultados = buscar_lugares(consulta=texto_limpio_busqueda)
+        # Si la persona nombró un lugar (cantón o parroquia), la búsqueda por texto se queda DENTRO de esa zona
+        resultados = buscar_lugares(consulta=texto_limpio_busqueda, canton=canton) if canton else buscar_lugares(consulta=texto_limpio_busqueda)
         if resultados:
             consulta_usada = texto_limpio_busqueda
+            if canton:
+                canton_usado = canton
 
     # 4. Si hay categoría Y cantón
     if not resultados and categoria and categoria != "GENERAL" and canton:
@@ -1377,9 +1380,16 @@ def _chat_mana_interno(request: PreguntaRequest):
             resultados = buscar_lugares(canton=canton)
             if resultados:
                 canton_usado = canton
+                if categoria and categoria != "GENERAL":
+                    # Pidió un tipo de lugar que NO hay en esa zona: se dice con claridad y se muestra lo que sí hay ahí
+                    zona = _NOMBRES_ZONA.get(canton, canton.title())
+                    respuesta, nuevo_contexto, lugares_mostrados = armar_respuesta(
+                        resultados, canton_usado, "", offset=0, consulta="",
+                        intro_custom=f"No tengo lugares de tipo «{categoria.lower()}» registrados en {zona}. Esto es lo que sí tengo ahí ({len(resultados)}):\n\n")
+                    return {"respuesta": respuesta, "contexto": nuevo_contexto, "lugares": lugares_mostrados}
 
-    # 7. Búsqueda libre general
-    if not resultados:
+    # 7. Búsqueda libre general (solo si no se nombró una zona: con zona, nunca se sale de ella)
+    if not resultados and not canton:
         resultados = buscar_lugares(consulta=texto_limpio_busqueda)
         if resultados:
             consulta_usada = texto_limpio_busqueda
@@ -1460,7 +1470,7 @@ def armar_respuesta(resultados: list, canton: str, categoria: str, offset: int =
         if horario:
             linea += f"\n   🕐 {horario}"
         if precio:
-            linea += f"\n   $ {precio}"
+            linea += f"\n   💰 {precio}"
         if telefono:
             linea += f"\n   📞 {telefono}"
         wa_link = construir_whatsapp_link(whatsapp)
